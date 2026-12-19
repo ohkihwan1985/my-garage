@@ -146,7 +146,7 @@ export default function CarDetailPage() {
                 </p>
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5 border-t border-titanium/50 pt-3.5 text-[11px] font-semibold text-white/70">
-                <span className="rounded-full bg-white/[0.06] px-2.5 py-1 ring-1 ring-titanium/70">세금계산서 100% 발행</span>
+                <span className="rounded-full bg-white/[0.06] px-2.5 py-1 ring-1 ring-titanium/70">사업자·법인 세금계산서 발행</span>
                 <span className="rounded-full bg-white/[0.06] px-2.5 py-1 ring-1 ring-titanium/70">전용 매니저 탁송</span>
                 <span className="rounded-full bg-white/[0.06] px-2.5 py-1 ring-1 ring-titanium/70">주행거리 무제한</span>
               </div>
@@ -204,7 +204,7 @@ export default function CarDetailPage() {
               </button>
             </div>
             <p className="mt-2.5 text-center text-xs text-ink-mute">
-              신청 후 영업일 1일 이내 전용 매니저가 연락드립니다. 세금계산서 발행·법인 결제 조건도 함께 안내해 드립니다.
+              신청 후 영업일 1일 이내 전용 매니저가 연락드립니다. 사업자·법인 세금계산서 발행과 결제 조건도 함께 안내해 드립니다.
             </p>
           </div>
         </div>
@@ -296,10 +296,10 @@ export default function CarDetailPage() {
         </div>
       </section>
 
-      {/* 도입 사례 */}
+      {/* 이용 사례 */}
       <Reviews
         limit={3}
-        heading="플릿 도입 사례"
+        heading="실제 구독 사례"
         sub={null}
       />
 

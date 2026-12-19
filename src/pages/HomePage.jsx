@@ -44,16 +44,16 @@ export default function HomePage() {
             <div className="grid lg:grid-cols-12">
               <div className="px-6 py-10 sm:px-10 sm:py-12 lg:col-span-7 lg:px-12 lg:py-14">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-bright">
-                  Fleet rotation · 3 months
+                  EV rotation · 3 months
                 </p>
                 <h2 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[36px]">
-                  플릿은 고정하지 않습니다.
+                  차량은 고정하지 않습니다.
                   <br />
-                  3개월마다 전기차를 교체하세요.
+                  3개월마다 전기차를 바꿔 타세요.
                 </h2>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/65 sm:text-[15px]">
-                  법인·개인사업자 모두 같은 조건 — 세금계산서 100% 발행 · 주행거리 무제한 · 전용 매니저 탁송 ·
-                  보증금 1개월.
+                  개인·개인사업자·법인 모두 같은 조건 — 주행거리 무제한 · 전용 매니저 탁송 · 보증금 1개월.
+                  사업자·법인은 세금계산서 발행까지.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <button

@@ -35,7 +35,7 @@ export default function Header({ onContact }) {
           <span className="flex flex-col leading-none">
             <span className="text-[16px] font-extrabold tracking-tight sm:text-[19px]">MY GARAGE</span>
             <span className="mt-0.5 hidden text-[10px] font-medium tracking-wide text-ink-mute sm:block">
-              법인·임원 전기차 플릿
+              프리미엄 전기차 구독
             </span>
           </span>
         </Link>
@@ -48,7 +48,7 @@ export default function Header({ onContact }) {
             이용 안내
           </Link>
           <Link to="/#reviews" className={navLinkClass}>
-            도입 사례
+            이용 사례
           </Link>
           <Link to="/#faq" className={navLinkClass}>
             자주 묻는 질문

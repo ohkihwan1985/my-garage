@@ -16,8 +16,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
-              법인·개인사업자를 위한 100% 전기차 모빌리티 플릿. 세금계산서 100% 발행, 주행거리 무제한, 전용 매니저
-              탁송, 3개월 이후 자유 반납·교체. 자동차세·정비까지 한 계약으로 해결하고, 보험은 직접 가입하시면 됩니다.
+              개인·개인사업자·법인을 위한 100% 전기차 구독. 주행거리 무제한, 전용 매니저 탁송, 3개월 이후 자유
+              반납·교체, 사업자·법인 세금계산서 발행까지. 자동차세·정비까지 한 계약으로 해결하고, 보험은 직접 가입하시면 됩니다.
             </p>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/[0.04] px-3 py-1.5 text-xs text-white/70 ring-1 ring-titanium/60">
               {COMPANY.brandNote}
@@ -39,7 +39,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/#reviews" className="hover:text-brand-bright">
-                  플릿 도입 사례
+                  구독 이용 사례
                 </Link>
               </li>
               <li>
@@ -74,7 +74,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 rounded-2xl bg-white/[0.04] p-4 text-xs leading-relaxed text-white/50 ring-1 ring-titanium/60">
-          본 페이지는 1차 프로토타입(MVP)으로, 실제 계약·결제·본인인증은 이뤄지지 않습니다. 표시된 요금·조건·도입 사례는
+          본 페이지는 1차 프로토타입(MVP)으로, 실제 계약·결제·본인인증은 이뤄지지 않습니다. 표시된 요금·조건·이용 사례는
           예시이며, 차량 이미지는 AI로 생성한 예시 이미지입니다.
         </div>
 

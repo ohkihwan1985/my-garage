@@ -165,16 +165,16 @@ try {
 
   // 1) 메인 페이지 기본
   check('홈: 타이틀에 MY GARAGE·마이개러지', (await page.title()).includes('MY GARAGE') && (await page.title()).includes('마이개러지'), await page.title())
-  check('브랜드: 헤더 로고 MY GARAGE', (await page.textContent('header')).includes('MY GARAGE') && (await page.textContent('header')).includes('법인·임원 전기차 플릿'))
+  check('브랜드: 헤더 로고 MY GARAGE', (await page.textContent('header')).includes('MY GARAGE') && (await page.textContent('header')).includes('프리미엄 전기차 구독'))
   check('브랜드: 히어로 브랜드 라인', (await page.textContent('[data-testid="hero-brand-line"]')).includes('MY GARAGE') && (await page.textContent('[data-testid="hero-brand-line"]')).includes('전기차'))
   const footerText = await page.textContent('footer')
-  check('브랜드: 푸터 콘셉트 문구', footerText.includes('법인·개인사업자를 위한 100% 전기차 모빌리티 플릿') && footerText.includes('© 2026 MY GARAGE') && footerText.includes('마이개러지'))
+  check('브랜드: 푸터 콘셉트 문구', footerText.includes('개인·개인사업자·법인을 위한 100% 전기차 구독') && footerText.includes('© 2026 MY GARAGE') && footerText.includes('마이개러지'))
   // 무브쉐어 차별화 — 에디토리얼 스플릿 히어로 · 플릿 지표 밴드 · 형광 민트 제거
   check('차별화: 히어로 에디토리얼 스플릿 레이아웃', (await page.getAttribute('[data-testid="hero-slider"]', 'data-layout')) === 'editorial-split')
   const fleetText = await page.textContent('[data-testid="fleet-standard"]')
   check(
-    '차별화: 플릿 스탠다드 지표 4개(전기차 6대·초과 0원·세금계산서 100%·3개월 교체)',
-    ['6', '100% 전기차 라인업', '주행거리 초과 요금', '세금계산서 발행', '100', '3', '교체'].every((k) => fleetText.includes(k)),
+    '차별화: 구독 스탠다드 지표 4개(전기차 6대·초과 0원·사업자·법인 세금계산서·3개월 교체)',
+    ['6', '100% 전기차 라인업', '주행거리 초과 요금', '세금계산서 발행', '사업자·법인 발행 가능', '3', '교체'].every((k) => fleetText.includes(k)),
   )
   const mintLeft = await page.evaluate(() => {
     const bad = ['rgb(89, 240, 195)', 'rgb(79, 255, 176)', 'rgb(31, 94, 255)']
@@ -194,14 +194,15 @@ try {
   check('홈: 히어로 슬라이더 표시', await page.isVisible('[data-testid="hero-slider"]'))
   check('홈: 전기차 카드 6대', (await page.locator('[data-testid="car-grid"] article').count()) === 6)
   check('홈: 결과 카운트 초기 "6"', (await page.textContent('[data-testid="result-number"]')).trim() === '6')
-  check('EV 전용: 카탈로그 제목·부제에 전기차 6대·100% EV 표기', (await page.textContent('#catalog')).includes('플릿에 바로 투입할 수 있는 전기차 6대') && (await page.textContent('#catalog')).includes('100% 전기차'))
+  check('EV 전용: 카탈로그 제목·부제에 전기차 6대·100% EV 표기', (await page.textContent('#catalog')).includes('지금 구독 가능한 전기차 6대') && (await page.textContent('#catalog')).includes('100% 전기차') && (await page.textContent('#catalog')).includes('개인·개인사업자·법인 모두 같은 조건'))
   const cardIdsHome = await page.locator('[data-testid="car-grid"] article').evaluateAll((els) => els.map((e) => e.dataset.carId))
   check('EV 전용: 카탈로그 카드 = EV 6종 전부', cardIdsHome.length === 6 && CATALOG_VIDEO_IDS.every((id) => cardIdsHome.includes(id)), cardIdsHome.join(','))
   const homeBodyText = await page.textContent('body')
+  check('톤: "플릿에 바로 투입"·임원·법인 전용 표현 잔재 없음(홈)', ['플릿에 바로 투입', '투입', '법인·임원 전기차 플릿', '법인 · 사업자 비중', '임원 의전'].every((k) => !homeBodyText.includes(k)) && homeBodyText.includes('지금 바로 출고되는') && homeBodyText.includes('개인도 구독할 수 있나요?'))
   check('EV 전용: 내연기관 차종·브랜드 잔재 없음(홈)', ['BMW', '볼보', '포르쉐', 'E 300', '520i', '320i', '마칸', 'XC60', 'GLC', 'C 200', 'X4'].every((k) => !homeBodyText.includes(k)), 'EV만 존재')
   check('EV 전용: FAQ에 100% 전기차·전기차 충전 안내 포함', homeBodyText.includes('MY GARAGE 차량은 모두 전기차인가요?') && homeBodyText.includes('전기차 충전은 어떻게 하나요?'))
   check('EV 전용: 카드 6대 전부 전기차 (EV) 뱃지', (await page.locator('[data-testid="car-grid"] article').evaluateAll((els) => els.every((e) => e.textContent.includes('전기차 (EV)')))))
-  check('홈: 도입 사례 요약 배지 4.8 · 도입 사례 만족도 표기', (await page.textContent('[data-testid="review-badge-text"]')).includes('4.8') && (await page.textContent('[data-testid="review-badge-text"]')).includes('도입 사례 만족도'))
+  check('홈: 도입 사례 요약 배지 4.8 · 도입 사례 만족도 표기', (await page.textContent('[data-testid="review-badge-text"]')).includes('4.8') && (await page.textContent('[data-testid="review-badge-text"]')).includes('이용 사례 만족도'))
   check('홈: 내비 찜/내 신청/문의 존재', (await page.isVisible('[data-testid="nav-wishlist"]')) && (await page.isVisible('[data-testid="nav-applications"]')) && (await page.isVisible('[data-testid="nav-contact"]')))
 
   // 모든 이미지가 정상 로드되었는지 (lazy 이미지까지 모두 로드되도록 끝까지 스크롤)
@@ -643,24 +644,29 @@ try {
   check('도입 사례 섹션: 평균 만족도 4.8', (await page.textContent('[data-testid="review-score"]')).trim() === '4.8')
   const reviewSummaryText = (await page.textContent('[data-testid="review-summary"]')).replace(/\s+/g, ' ')
   check(
-    '도입 사례 요약 바: 평균 만족도 · 재계약/연장 96% · 법인·사업자 비중 82% · 월 3,000km+ 41%',
-    ['평균 만족도', '96', '재계약 · 연장 비율', '82', '법인 · 사업자 비중', '41', '월 3,000km 이상 운영'].every((k) => reviewSummaryText.includes(k)),
+    '이용 사례 요약 바: 평균 만족도 · 재계약/연장 96% · 평균 이용 5.4개월 · 월 3,000km+ 41%',
+    ['평균 만족도', '96', '재계약 · 연장 비율', '5.4', '평균 이용 기간', '개월', '41', '월 3,000km 이상 주행'].every((k) => reviewSummaryText.includes(k)),
     reviewSummaryText.slice(0, 120),
   )
   const reviewSectionText = (await page.textContent('#reviews')).replace(/\s+/g, ' ')
   check(
-    '도입 사례: B2B 업종·역할 표기 6건(건축설계 법인 대표 · IT 스타트업 이사 · 개인사업자 대표 · 제조업 영업본부 팀장 · 법무법인 변호사 · 커머스 스타트업 팀장)',
+    '이용 사례: 개인 3건 + 개인사업자·법인 3건으로 균형 구성(직장인 정○○ · 최○○ 님, 두 아이 아빠 송○○ 님, 개인사업자 이○○ 대표, 법무법인 윤○○ 변호사, 건축설계 법인 박○○ 대표)',
     [
       '건축설계 법인 · 박○○ 대표',
-      'IT 스타트업 경영지원팀 · 김○○ 이사',
+      '직장인 · 정○○ 님',
       '브랜드 디자인 스튜디오 · 이○○ 대표',
-      '제조업 영업본부 · 최○○ 팀장',
+      '직장인 · 최○○ 님',
       '법무법인 · 윤○○ 파트너 변호사',
-      '커머스 스타트업 운영팀 · 송○○ 팀장',
+      '두 아이 아빠 · 송○○ 님',
+      '개인 · 첫 전기차',
+      '개인 · 장거리 출퇴근',
+      '개인 · 가족',
+      '개인사업자',
+      '프로젝트 법인',
     ].every((k) => reviewSectionText.includes(k)),
   )
   check(
-    '도입 사례: 케이스 카드 구성(CASE 번호 · 업종 배지 · 별점 · 도입 배경 · 운영 효과 · 차종 태그 · 이용기간 · 주행거리 · 핵심 태그)',
+    '이용 사례: 케이스 카드 구성(CASE 번호 · 이용자 배지 · 별점 · 구독 배경 · 이용 효과 · 차종 태그 · 이용기간 · 주행거리 · 핵심 태그)',
     await page.evaluate(() => {
       const cards = Array.from(document.querySelectorAll('[data-testid^="review-r"]'))
       return (
@@ -668,8 +674,8 @@ try {
         cards.every(
           (c) =>
             c.textContent.includes('CASE ') &&
-            c.textContent.includes('도입 배경') &&
-            c.textContent.includes('운영 효과') &&
+            c.textContent.includes('구독 배경') &&
+            c.textContent.includes('이용 효과') &&
             c.textContent.includes('이용 ') &&
             c.textContent.includes('#') &&
             !!c.querySelector('[aria-label^="별점"]'),
@@ -679,12 +685,12 @@ try {
   )
   const r1Text = (await page.textContent('[data-testid="review-r1"]')).replace(/\s+/g, ' ')
   check(
-    '도입 사례 01: 프로젝트 법인 · Model Y 주니퍼 · 월 3,500km+ · 초과 요금 0원',
+    '이용 사례 01: 프로젝트 법인 · Model Y 주니퍼 · 월 3,500km+ · 초과 요금 0원',
     ['CASE 01', '프로젝트 법인', 'Tesla Model Y 주니퍼', '12개월', '월 3,500km+', '초과 요금 0원', '5.0'].every((k) => r1Text.includes(k)),
     r1Text.slice(0, 110),
   )
   check(
-    '도입 사례: 기존 B2C 후기 표기(실제 구독 고객·김*민·한*아) 잔재 없음',
+    '이용 사례: 기존 후기 표기(실제 구독 고객·김*민·한*아) 잔재 없음',
     !reviewSectionText.includes('실제 구독 고객') && !reviewSectionText.includes('김*민') && !reviewSectionText.includes('한*아'),
   )
   const evModelsInReviews = [

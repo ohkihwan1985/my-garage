@@ -143,7 +143,7 @@ export default function HeroSlider() {
                     <span className="h-1.5 w-6 rounded-full bg-brand-bright" aria-hidden="true" />
                     MY GARAGE
                     <span className="hidden font-medium normal-case tracking-normal text-white/50 sm:inline">
-                      · 100% 전기차 모빌리티 플릿
+                      · 100% 전기차 구독
                     </span>
                   </p>
 
@@ -187,7 +187,7 @@ export default function HeroSlider() {
                     </Link>
                     <span className="hidden items-center gap-1.5 text-[11px] font-medium text-white/45 lg:inline-flex">
                       <span className="h-1 w-1 rounded-full bg-brand-bright" aria-hidden="true" />
-                      법인·개인사업자 세금계산서 100% 발행
+                      사업자·법인 세금계산서 발행 가능
                     </span>
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export default function HeroSlider() {
                     <div className="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-obsidian/5 to-transparent" />
 
                     <span className="absolute left-3 top-3 rounded-full bg-obsidian/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/85 ring-1 ring-white/15 backdrop-blur sm:left-4 sm:top-4">
-                      Fleet showcase · {String(i + 1).padStart(2, '0')}
+                      EV showcase · {String(i + 1).padStart(2, '0')}
                     </span>
 
                     <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2 sm:inset-x-4 sm:bottom-4">

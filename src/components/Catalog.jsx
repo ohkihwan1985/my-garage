@@ -86,15 +86,15 @@ export default function Catalog() {
   return (
     <section id="catalog" className="scroll-mt-20 bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        {/* 섹션 헤더 + 도입 사례 요약 배지 */}
+        {/* 섹션 헤더 + 이용 사례 요약 배지 */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Fleet lineup · 100% EV</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">EV lineup · 100% EV</p>
             <h2 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl">
-              플릿에 바로 투입할 수 있는 전기차 6대
+              지금 구독 가능한 전기차 6대
             </h2>
             <p className="mt-2 text-sm text-ink-soft sm:text-[15px]">
-              테슬라 Model Y·Model 3, 메르세데스-EQB까지 100% 전기차만 — 모든 요금은 월 구독료이며, 법인·개인사업자 모두 같은 조건입니다.
+              테슬라 Model Y·Model 3, 메르세데스-EQB까지 100% 전기차만 — 모든 요금은 월 구독료이며, 개인·개인사업자·법인 모두 같은 조건입니다.
             </p>
           </div>
 
@@ -103,7 +103,7 @@ export default function Catalog() {
             onClick={scrollToReviews}
             data-testid="review-badge"
             className="inline-flex w-fit items-center gap-2.5 rounded-full border border-line bg-white py-1.5 pl-2 pr-3.5 shadow-sm transition hover:border-ink/20 hover:shadow-md"
-            aria-label={`${REVIEW_SUMMARY.score}점 ${REVIEW_SUMMARY.label} ${REVIEW_SUMMARY.count.toLocaleString('ko-KR')}건 — 도입 사례 섹션으로 이동`}
+            aria-label={`${REVIEW_SUMMARY.score}점 ${REVIEW_SUMMARY.label} ${REVIEW_SUMMARY.count.toLocaleString('ko-KR')}건 — 이용 사례 섹션으로 이동`}
           >
             <span className="grid h-7 w-7 place-items-center rounded-full bg-obsidian text-brand-bright" aria-hidden="true">
               <IconDoc className="h-4 w-4" />

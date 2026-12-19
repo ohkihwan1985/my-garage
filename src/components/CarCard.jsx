@@ -109,7 +109,7 @@ export default function CarCard({ car }) {
             <span className="font-medium normal-case tracking-normal text-ink-mute">· {BRAND_KO[car.brand]}</span>
           </div>
           <span className="shrink-0 rounded-full bg-mist px-2 py-0.5 text-[10px] font-semibold text-ink-soft ring-1 ring-line">
-            세금계산서 발행
+            세금계산서 가능
           </span>
         </div>
         <h3 className="mt-1.5 text-[17px] font-bold leading-snug tracking-tight">

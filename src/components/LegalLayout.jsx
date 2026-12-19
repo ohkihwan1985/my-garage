@@ -12,7 +12,7 @@ import {
   IconInfo,
 } from './Icons.jsx'
 
-const DEFAULT_TITLE = 'MY GARAGE 마이개러지 | 법인·개인사업자 프리미엄 모빌리티 플릿'
+const DEFAULT_TITLE = 'MY GARAGE 마이개러지 | 개인·사업자·법인 프리미엄 전기차 구독'
 
 /** **굵게** 표시를 지원하는 인라인 텍스트 */
 function Inline({ text }) {
