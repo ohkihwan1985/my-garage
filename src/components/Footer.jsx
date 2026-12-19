@@ -75,7 +75,7 @@ export default function Footer() {
 
         <div className="mt-10 rounded-2xl bg-white/[0.04] p-4 text-xs leading-relaxed text-white/50 ring-1 ring-titanium/60">
           본 페이지는 1차 프로토타입(MVP)으로, 실제 계약·결제·본인인증은 이뤄지지 않습니다. 표시된 요금·조건·이용 사례는
-          예시이며, 차량 이미지는 AI로 생성한 예시 이미지입니다.
+          예시이며, 차량 이미지는 실차 사진(Dllu, CC BY-SA 4.0, Wikimedia Commons)과 AI로 생성한 예시 이미지를 포함합니다.
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-titanium/50 pt-6 sm:flex-row sm:items-center sm:justify-between">

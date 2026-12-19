@@ -106,7 +106,9 @@ export default function CarDetailPage() {
             <Gallery images={car.images} alt={`${car.brandKo} ${car.model}`} />
             <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-ink-mute">
               <IconInfo className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              차량 이미지는 1차 프로토타입용 AI 생성 예시 이미지로 실차와 다를 수 있습니다.
+              {car.imageCredit
+                ? `실차 사진입니다. ${car.imageCredit}.`
+                : '차량 이미지는 1차 프로토타입용 AI 생성 예시 이미지로 실차와 다를 수 있습니다.'}
             </p>
           </div>
 

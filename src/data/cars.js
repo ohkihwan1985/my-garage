@@ -1,5 +1,6 @@
 // MY GARAGE 1차 프로토타입 — 차량 카탈로그 데이터
-// 모든 차량 이미지는 AI로 생성한 예시 이미지(public/images/*.webp)이며 실차와 다를 수 있습니다.
+// 차량 이미지는 실차 사진(Dllu, CC BY-SA 4.0, Wikimedia Commons — Tesla Model Y 2025 Juniper) 또는 AI로 생성한 예시 이미지(public/images/*.webp)이며, AI 예시는 실차와 다를 수 있습니다.
+// 실차 사진 원본: source-photos/tesla-model-y-juniper/ (3840px) · 출처 표기: CREDITS.md
 //
 // [요금 산정 기준 — 2026-12-19 현실화]
 // 풀코스트 손익분기(BEP) + 목표 마진 기준으로 책정했습니다. 보험료는 고객 직접 가입(별도) 기준입니다.
@@ -44,6 +45,8 @@ export const CARS = [
     deliveryLeadDays: 3,
     minDriverAge: 26,
     images: [IMG('tesla-model-y-juniper-1'), IMG('tesla-model-y-juniper-2')],
+    // 실차 사진 출처(CC BY-SA 4.0): Wikimedia Commons — 2025 Tesla Model Y at Santana Row (Dllu)
+    imageCredit: '실차 사진: Dllu, CC BY-SA 4.0, Wikimedia Commons',
   },
   {
     id: 'tesla-model-3-highland',
@@ -154,7 +157,9 @@ export const CARS = [
 
 export const HERO_IDS = ['tesla-model-y-juniper', 'tesla-model-3-highland', 'benz-eqb300']
 
-// 전 6대 전기차 주행 영상 (AI 생성 4~5초 · 16:9 · 음소거 루프 재생 · 고화질 720p H.264)
+// 전 6대 전기차 주행 영상 (5초 · 16:9 · 음소거 루프 재생 · 고화질 720p H.264)
+// - tesla-model-y-juniper: 실차 사진(2025 Model Y Juniper, Wikimedia Commons Dllu CC BY-SA 4.0)을 첫 프레임으로 생성한 주행 영상
+// - 나머지 5대: AI 생성
 // - 일반 웹(dist에 .mp4 존재): HEAD 요청이 200이면 <video>로 .mp4 고화질 재생
 // - 미니앱(.mp4 업로드 불가): 같은 경로의 경량 .gif(480px · 팔레트 64색 · bayer2 디더)로 자동 대체
 export const CAR_VIDEOS = {
