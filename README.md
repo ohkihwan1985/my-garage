@@ -4,7 +4,7 @@
 별도 외부 API 키 없이 `npm install` → `npm run build` → `npm run preview` 로 바로 실행됩니다.
 
 > 브랜드명은 **MY GARAGE (마이개러지)** 로 확정되었습니다. 차량 이미지는 AI로 생성한 예시 이미지(webp)이며,
-> 요금·후기·조건은 예시 데이터입니다. 실제 계약·결제·본인인증은 이뤄지지 않습니다.
+> 요금·도입 사례·조건은 예시 데이터입니다. 실제 계약·결제·본인인증은 이뤄지지 않습니다.
 
 ## 기술 스택
 
@@ -35,8 +35,8 @@ E2E 스크립트는 Chromium 경로를 `CHROMIUM_PATH` 환경변수로 바꿀 �
 
 | 경로 | 화면 | 주요 파일 |
 | --- | --- | --- |
-| `/` | 메인 (히어로 슬라이더 · 혜택 · 카탈로그/필터 · 후기 · 6단계 · FAQ · CTA) | `src/pages/HomePage.jsx` |
-| `/cars/:id` | 차량 상세 (갤러리 · 핵심 조건표 · 주행거리 계산기 · 비용 비교 · 6단계 · FAQ · 후기 · 하단 고정 바) | `src/pages/CarDetailPage.jsx` |
+| `/` | 메인 (히어로 슬라이더 · 혜택 · 카탈로그/필터 · 도입 사례(Fleet case notes) · 6단계 · FAQ · CTA) | `src/pages/HomePage.jsx` |
+| `/cars/:id` | 차량 상세 (갤러리 · 핵심 조건표 · 주행거리 계산기 · 비용 비교 · 6단계 · FAQ · 도입 사례 3건 · 하단 고정 바) | `src/pages/CarDetailPage.jsx` |
 | `/wishlist` | 찜한 차량 | `src/pages/WishlistPage.jsx` |
 | `/applications` | 내 신청 (확인 · 취소 · 삭제) + 문의 내역 | `src/pages/ApplicationsPage.jsx` |
 | `/terms` | 이용약관 (목차 · 조항 스크롤 · 뒤로가기/홈 이동) | `src/pages/TermsPage.jsx` · `src/data/legal.js` |
@@ -59,13 +59,15 @@ E2E 스크립트는 Chromium 경로를 `CHROMIUM_PATH` 환경변수로 바꿀 �
 - `ApplyModal` — 간편 구독 신청(이름 · 휴대폰 · 이용 기간 3/6/12/24/36개월 · 희망 배송일 · 배송 지역 · 메모 · 약관/개인정보 동의 체크) → 검증 → localStorage 저장 → 접수 완료 화면
 - `ContactModal` — 문의 접수(간단 폼 + 개인정보 수집·이용 동의) → localStorage 저장 → 완료 화면
 - `LegalLayout` — 약관·개인정보·운영정책 공통 레이아웃(데스크톱 고정 목차 + 모바일 접힘 목차, 스크롤 하이라이트, 조항 딥링크 `#/terms#<조항>`)
-- `Reviews`, `TrustStrip`, `Header`, `Footer`(약관·정책 링크 + 운영 주체 표기)
+- `Reviews` — **Fleet case notes(플릿 도입 사례)**: 딥 옵시디언 도면(blueprint) 그리드 배경 위 상단 요약 바(평균 만족도 4.8 · 재계약·연장 96% · 법인·사업자 비중 82% · 월 3,000km 이상 운영 41%) + B2B 케이스 카드 6건(CASE 번호 · 업종/역할 배지 · 별점 · 도입 배경 · 운영 효과 · 이용 차종 태그 · 이용 기간/월 주행거리 · 핵심 포인트 태그 · 업종·역할 표기). 홈은 6건, 상세는 `limit={3}`으로 3건
+- `TrustStrip`, `Header`, `Footer`(약관·정책 링크 + 운영 주체 표기)
 
 ## 데이터 (`src/data/cars.js`)
 
 - 차량 14대: 테슬라(5) · 벤츠(4) · BMW(3) · 볼보(1) · 포르쉐(1), 월 115~169만 원
 - 요금은 풀코스트 손익분기(BEP: 감가 48개월 상각 + 금융 연 5.5% + 정비·소모품 + 사고·대차 7만 + 자동차세 + 간접비 30만, 보험 제외) + 8~11% 마진으로 산정 (`src/data/cars.js` 상단 주석 참고)
 - 공통 조건: 주행거리 무제한 · 3개월 이후 자유 반납 · 보증금 1개월분 · 수도권 무료 배송 · 보험은 고객 직접 가입(별도)
+- 도입 사례(`REVIEW_SUMMARY` · `REVIEWS`): 법인·개인사업자·스타트업 6건의 B2B 운영 기록(업종/역할 배지 · 차종 · 기간 · 월 주행 · 도입 배경/운영 효과 · 태그 · 별점, 예시 데이터)
 - 배송 시작일은 `오늘 + 차량별 리드타임(영업일)` 으로 계산 (`src/lib/format.js`의 `earliestDelivery`)
 - localStorage 키: `mygarage.wishlist.v1`, `mygarage.applications.v1`, `mygarage.inquiries.v1` · 접수번호 형식 `MG-YYYYMMDD-XXXX`
 
@@ -82,7 +84,7 @@ E2E 스크립트는 Chromium 경로를 `CHROMIUM_PATH` 환경변수로 바꿀 �
 
 ## 검증
 
-- `npm run test:e2e` — 212개 체크(메인·에디토리얼 히어로 3종·히어로 `<video>` 3개·플릿 지표·형광 민트 잔재 0·카드 14대 `<video>` 주행 영상·미니앱 시뮬레이션(.mp4 불가 → GIF 대체)·월 구독료 구간 4구간·필터/정렬·상세·갤러리·계산기 비교 매트릭스/슬라이더·비교표·온보딩 6단계·FAQ·신청 폼 검증/제출/저장·내 신청 취소/삭제·문의·찜·모바일 뷰포트 가로 스크롤 없음·콘솔/페이지 에러 0·4xx/5xx 0)
+- `npm run test:e2e` — 221개 체크(메인·에디토리얼 히어로 3종·히어로 `<video>` 3개·플릿 지표·형광 민트 잔재 0·카드 14대 `<video>` 주행 영상·미니앱 시뮬레이션(.mp4 불가 → GIF 대체)·월 구독료 구간 4구간·필터/정렬·상세·갤러리·계산기 비교 매트릭스/슬라이더·비교표·온보딩 6단계·FAQ·도입 사례(Fleet case notes) 요약 바/케이스 카드 6건/상세 3건·신청 폼 검증/제출/저장·내 신청 취소/삭제·문의·찜·모바일 뷰포트 가로 스크롤 없음·콘솔/페이지 에러 0·4xx/5xx 0)
 - 스크린샷 산출물
   - `/workspace/downloads/car-sub-mvp-desktop.png` (1280×800)
   - `/workspace/downloads/car-sub-mvp-mobile.png` (390×844)

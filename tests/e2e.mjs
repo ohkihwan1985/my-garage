@@ -207,7 +207,7 @@ try {
   check('디펜더: 홈·카탈로그에 디펜더 110 미노출', await page.evaluate(() => !document.body.innerText.includes('디펜더') && !document.body.innerHTML.includes('defender-110') && !document.body.innerHTML.includes('Land Rover')))
   const cardIdsHome = await page.locator('[data-testid="car-grid"] article').evaluateAll((els) => els.map((e) => e.dataset.carId))
   check('디펜더: 카탈로그 카드에 defender-110 없음', !cardIdsHome.includes('defender-110') && cardIdsHome.length === 14, cardIdsHome.join(','))
-  check('홈: 후기 요약 배지 4.8 표기', (await page.textContent('[data-testid="review-badge-text"]')).includes('4.8'))
+  check('홈: 도입 사례 요약 배지 4.8 · 도입 사례 만족도 표기', (await page.textContent('[data-testid="review-badge-text"]')).includes('4.8') && (await page.textContent('[data-testid="review-badge-text"]')).includes('도입 사례 만족도'))
   check('홈: 내비 찜/내 신청/문의 존재', (await page.isVisible('[data-testid="nav-wishlist"]')) && (await page.isVisible('[data-testid="nav-applications"]')) && (await page.isVisible('[data-testid="nav-contact"]')))
 
   // 모든 이미지가 정상 로드되었는지 (lazy 이미지까지 모두 로드되도록 끝까지 스크롤)
@@ -335,6 +335,7 @@ try {
   check('히어로: 슬라이드별 영상 3개 서로 다름', new Set(Object.values(heroVideos).map((v) => v && v.src)).size === 3, Object.values(heroVideos).map((v) => v && v.src.split('/').pop()).join(','))
   check('브랜드: 임시 브랜드명 잔재 없음(상세)', !(await page.evaluate(() => document.body.innerText.includes('MOVELAB') || document.body.innerHTML.includes('MOVELAB'))))
   check('브랜드: 상세 계산기 브랜드명', (await page.textContent('[data-testid="our-cost-card"]')).includes('MY GARAGE 구독') && (await page.textContent('[data-testid="savings-card"]')).includes('MY GARAGE'))
+  check('상세: 도입 사례 섹션에 케이스 카드 3개(limit)', (await page.locator('#reviews [data-testid^="review-r"]').count()) === 3 && (await page.textContent('#reviews')).includes('CASE 01'))
 
   // 직접 URL 새로고침 (SPA fallback)
   await page.reload({ waitUntil: 'networkidle' })
@@ -631,7 +632,7 @@ try {
   await page.waitForTimeout(80)
   check('정렬: 추천순 → 첫 카드 Model Y 주니퍼', (await page.locator('[data-testid="car-grid"] article').first().getAttribute('data-car-id')) === 'tesla-model-y-juniper')
 
-  // 후기 요약 배지 → 후기 섹션 이동
+  // 도입 사례 요약 배지 → 도입 사례 섹션 이동
   await page.click('[data-testid="review-badge"]')
   await page.waitForTimeout(700)
   const reviewsInView = await page.evaluate(() => {
@@ -639,9 +640,59 @@ try {
     const r = el.getBoundingClientRect()
     return r.top < window.innerHeight && r.bottom > 0
   })
-  check('후기 배지 클릭 → 후기 섹션으로 이동', reviewsInView)
-  check('후기 섹션: 후기 카드 6개', (await page.locator('[data-testid^="review-r"]').count()) === 6)
-  check('후기 섹션: 평균 4.8', (await page.textContent('[data-testid="review-score"]')).trim() === '4.8')
+  check('도입 사례 배지 클릭 → 도입 사례 섹션으로 이동', reviewsInView)
+  check('도입 사례 섹션: 케이스 카드 6개', (await page.locator('[data-testid^="review-r"]').count()) === 6)
+  check('도입 사례 섹션: 평균 만족도 4.8', (await page.textContent('[data-testid="review-score"]')).trim() === '4.8')
+  const reviewSummaryText = (await page.textContent('[data-testid="review-summary"]')).replace(/\s+/g, ' ')
+  check(
+    '도입 사례 요약 바: 평균 만족도 · 재계약/연장 96% · 법인·사업자 비중 82% · 월 3,000km+ 41%',
+    ['평균 만족도', '96', '재계약 · 연장 비율', '82', '법인 · 사업자 비중', '41', '월 3,000km 이상 운영'].every((k) => reviewSummaryText.includes(k)),
+    reviewSummaryText.slice(0, 120),
+  )
+  const reviewSectionText = (await page.textContent('#reviews')).replace(/\s+/g, ' ')
+  check(
+    '도입 사례: B2B 업종·역할 표기 6건(건축설계 법인 대표 · IT 스타트업 이사 · 개인사업자 대표 · 제조업 영업본부 팀장 · 법무법인 변호사 · 커머스 스타트업 팀장)',
+    [
+      '건축설계 법인 · 박○○ 대표',
+      'IT 스타트업 경영지원팀 · 김○○ 이사',
+      '브랜드 디자인 스튜디오 · 이○○ 대표',
+      '제조업 영업본부 · 최○○ 팀장',
+      '법무법인 · 윤○○ 파트너 변호사',
+      '커머스 스타트업 운영팀 · 송○○ 팀장',
+    ].every((k) => reviewSectionText.includes(k)),
+  )
+  check(
+    '도입 사례: 케이스 카드 구성(CASE 번호 · 업종 배지 · 별점 · 도입 배경 · 운영 효과 · 차종 태그 · 이용기간 · 주행거리 · 핵심 태그)',
+    await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll('[data-testid^="review-r"]'))
+      return (
+        cards.length === 6 &&
+        cards.every(
+          (c) =>
+            c.textContent.includes('CASE ') &&
+            c.textContent.includes('도입 배경') &&
+            c.textContent.includes('운영 효과') &&
+            c.textContent.includes('이용 ') &&
+            c.textContent.includes('#') &&
+            !!c.querySelector('[aria-label^="별점"]'),
+        )
+      )
+    }),
+  )
+  const r1Text = (await page.textContent('[data-testid="review-r1"]')).replace(/\s+/g, ' ')
+  check(
+    '도입 사례 01: 프로젝트 법인 · Model Y 주니퍼 · 월 3,500km+ · 초과 요금 0원',
+    ['CASE 01', '프로젝트 법인', 'Tesla Model Y 주니퍼', '12개월', '월 3,500km+', '초과 요금 0원', '5.0'].every((k) => r1Text.includes(k)),
+    r1Text.slice(0, 110),
+  )
+  check(
+    '도입 사례: 기존 B2C 후기 표기(실제 구독 고객·김*민·한*아) 잔재 없음',
+    !reviewSectionText.includes('실제 구독 고객') && !reviewSectionText.includes('김*민') && !reviewSectionText.includes('한*아'),
+  )
+  check(
+    '도입 사례: 딥 옵시디언 다크 케이스 레이아웃(배경 #0b0f17)',
+    await page.evaluate(() => getComputedStyle(document.getElementById('reviews')).backgroundColor === 'rgb(11, 15, 23)'),
+  )
 
   // 6) 찜 토글 & 찜 목록 페이지
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' })
@@ -823,6 +874,20 @@ try {
   await m.waitForTimeout(600)
   check('모바일: 차량 카드 14대 주행 영상(<video>) 렌더', (await m.locator('[data-testid^="car-video-"]').count()) === 14, `videos=${await m.locator('[data-testid^="car-video-"]').count()}`)
   check('모바일: 히어로 <video> 로드', await m.evaluate(() => !!document.querySelector('[data-testid="hero-video-tesla-model-y-juniper"]')))
+  check(
+    '모바일: 도입 사례 카드 6개 + 요약 바 표시',
+    (await m.locator('#reviews [data-testid^="review-r"]').count()) === 6 && (await m.isVisible('#reviews [data-testid="review-summary"]')),
+  )
+  const mReviewOv = await m.evaluate(() => {
+    const vw = window.innerWidth
+    const cards = Array.from(document.querySelectorAll('#reviews [data-testid^="review-r"]'))
+    const bad = cards.filter((c) => {
+      const r = c.getBoundingClientRect()
+      return r.left < 0 || r.right > vw
+    })
+    return { vw, cards: cards.length, bad: bad.length, docW: document.documentElement.scrollWidth }
+  })
+  check('모바일: 도입 사례 카드 6개 모두 화면 폭 안에 배치', mReviewOv.cards === 6 && mReviewOv.bad === 0 && mReviewOv.docW <= mReviewOv.vw, JSON.stringify(mReviewOv))
   await m.click('[data-testid="hero-next"]')
   await m.waitForTimeout(1500)
   await m.screenshot({ path: path.join(SHOTS, 'hero-slide2-mobile.png') })

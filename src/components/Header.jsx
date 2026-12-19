@@ -48,7 +48,7 @@ export default function Header({ onContact }) {
             이용 안내
           </Link>
           <Link to="/#reviews" className={navLinkClass}>
-            고객 후기
+            도입 사례
           </Link>
           <Link to="/#faq" className={navLinkClass}>
             자주 묻는 질문

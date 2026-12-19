@@ -296,10 +296,10 @@ export default function CarDetailPage() {
         </div>
       </section>
 
-      {/* 고객 후기 */}
+      {/* 도입 사례 */}
       <Reviews
         limit={3}
-        heading="플릿 운영 후기"
+        heading="플릿 도입 사례"
         sub={null}
       />
 

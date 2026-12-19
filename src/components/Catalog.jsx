@@ -10,7 +10,7 @@ import {
 } from '../data/cars.js'
 import { cn, man } from '../lib/format.js'
 import CarCard from './CarCard.jsx'
-import { IconChevronDown, IconChevronRight, IconClose, IconStar } from './Icons.jsx'
+import { IconChevronDown, IconChevronRight, IconClose, IconDoc, IconStar } from './Icons.jsx'
 
 const DEFAULT_FILTERS = { category: 'all', brand: 'all', price: 'all' }
 
@@ -86,7 +86,7 @@ export default function Catalog() {
   return (
     <section id="catalog" className="scroll-mt-20 bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        {/* 섹션 헤더 + 후기 요약 배지 */}
+        {/* 섹션 헤더 + 도입 사례 요약 배지 */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Fleet lineup</p>
@@ -103,22 +103,10 @@ export default function Catalog() {
             onClick={scrollToReviews}
             data-testid="review-badge"
             className="inline-flex w-fit items-center gap-2.5 rounded-full border border-line bg-white py-1.5 pl-2 pr-3.5 shadow-sm transition hover:border-ink/20 hover:shadow-md"
-            aria-label={`${REVIEW_SUMMARY.score}점 ${REVIEW_SUMMARY.label} ${REVIEW_SUMMARY.count}개 — 후기 섹션으로 이동`}
+            aria-label={`${REVIEW_SUMMARY.score}점 ${REVIEW_SUMMARY.label} ${REVIEW_SUMMARY.count.toLocaleString('ko-KR')}건 — 도입 사례 섹션으로 이동`}
           >
-            <span className="flex -space-x-2">
-              {['김', '이', '박'].map((ch, i) => (
-                <span
-                  key={ch}
-                  className={cn(
-                    'grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold text-white ring-2 ring-white',
-                    i === 0 && 'bg-brand',
-                    i === 1 && 'bg-ink',
-                    i === 2 && 'bg-titanium',
-                  )}
-                >
-                  {ch}
-                </span>
-              ))}
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-obsidian text-brand-bright" aria-hidden="true">
+              <IconDoc className="h-4 w-4" />
             </span>
             <span className="flex items-center gap-0.5 text-amber" aria-hidden="true">
               <IconStar className="h-3.5 w-3.5" />

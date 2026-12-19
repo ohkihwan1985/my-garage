@@ -39,7 +39,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/#reviews" className="hover:text-brand-bright">
-                  플릿 운영 후기
+                  플릿 도입 사례
                 </Link>
               </li>
               <li>

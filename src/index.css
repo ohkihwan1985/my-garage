@@ -105,6 +105,17 @@
   }
 }
 
+/* Fleet case notes — 도입 사례 섹션의 딥 옵시디언 위 도면(blueprint) 그리드 */
+.case-grid {
+  background-image:
+    linear-gradient(to right, rgba(51, 65, 85, 0.38) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 65, 85, 0.38) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 95% 75% at 75% 0%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse 95% 75% at 75% 0%, #000 10%, transparent 72%);
+}
+
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
