@@ -76,8 +76,8 @@ export default function CarDetailPage() {
     ['모델', car.model],
     ['연식', `${car.year}년형`],
     ['주행거리', km(car.km)],
-    ['연료', car.fuel === 'EV' ? '전기 (EV)' : car.fuel],
-    ['엔진 · 트림', car.engine],
+    ['에너지', car.fuel === 'EV' ? '전기 (EV)' : car.fuel],
+    ['파워트레인 · 트림', car.engine],
     ['승차 인원', `${car.seats}인승`],
     ['색상', car.color],
   ]

@@ -49,7 +49,7 @@ export default function HomePage() {
                 <h2 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[36px]">
                   플릿은 고정하지 않습니다.
                   <br />
-                  3개월마다 차량을 교체하세요.
+                  3개월마다 전기차를 교체하세요.
                 </h2>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/65 sm:text-[15px]">
                   법인·개인사업자 모두 같은 조건 — 세금계산서 100% 발행 · 주행거리 무제한 · 전용 매니저 탁송 ·
@@ -65,7 +65,7 @@ export default function HomePage() {
                     차량 둘러보기
                     <IconArrowRight className="h-5 w-5" />
                   </button>
-                  <span className="text-xs text-white/45">14대 라인업 · 수도권 무료 탁송</span>
+                  <span className="text-xs text-white/45">전기차 6대 라인업 · 수도권 무료 탁송</span>
                 </div>
               </div>
               <div className="relative min-h-[190px] lg:col-span-5">

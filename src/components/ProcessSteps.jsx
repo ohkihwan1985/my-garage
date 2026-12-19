@@ -25,7 +25,7 @@ export default function ProcessSteps({ withLifestyle = true }) {
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-mist px-3.5 py-2 text-xs font-semibold text-ink-soft ring-1 ring-line">
               <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-              법인 · 개인사업자 동일 절차
+              법인 · 개인사업자 동일 절차 · 100% 전기차
             </div>
           </div>
 

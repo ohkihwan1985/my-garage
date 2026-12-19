@@ -5,16 +5,16 @@
 // 풀코스트 손익분기(BEP) + 목표 마진 기준으로 책정했습니다. 보험료는 고객 직접 가입(별도) 기준입니다.
 //   월 원가 = 감가상각(취득가 × (1 - 48개월 잔존율) ÷ 48)
 //            + 금융이자(취득가 × 평균 잔액 78% × 연 5.5% ÷ 12)
-//            + 정비·소모품 8~9만(포르쉐 12만) + 사고·대차 7만(포르쉐 8만)
+//            + 정비·소모품 8~9만 + 사고·대차 7만
 //            + 자동차세(월 환산) + 간접비 30만
 //   월 구독료 = BEP × (1 + 8~11% 마진), 9·5·1 단위로 반올림.
-// 예) Model Y 주니퍼: BEP 125.6만 → 139만 · E 300: BEP 148.9만 → 165만 · 마칸: BEP 149.4만 → 169만
+// 예) Model Y 주니퍼: BEP 125.6만 → 139만 (라인업 전체 100% 전기차 — EV 6대)
 
 export const COMPANY = {
   brand: 'MY GARAGE',
   brandKo: '마이개러지',
-  tagline: '법인·개인사업자를 위한 프리미엄 모빌리티 플릿',
-  brandNote: 'MY GARAGE — 법인·개인사업자 프리미엄 모빌리티 플릿',
+  tagline: '법인·개인사업자를 위한 100% 전기차 모빌리티 플릿',
+  brandNote: 'MY GARAGE — 법인·개인사업자 100% 전기차 플릿',
   phone: '1600-0000',
   email: 'hello@mygarage.kr',
   hours: '평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)',
@@ -46,48 +46,6 @@ export const CARS = [
     images: [IMG('tesla-model-y-juniper-1'), IMG('tesla-model-y-juniper-2')],
   },
   {
-    id: 'benz-e300',
-    brand: 'Mercedes-Benz',
-    brandKo: '벤츠',
-    model: 'E 300 4MATIC 익스클루시브',
-    shortName: 'E 300 4MATIC',
-    category: '세단',
-    fuel: '가솔린',
-    year: 2024,
-    km: 9400,
-    monthly: 165,
-    isNew: true,
-    recommended: 2,
-    seats: 5,
-    color: '옵시디언 블랙',
-    engine: '2.0L 터보 가솔린 + 48V 마일드 하이브리드 · 4MATIC',
-    tagline: '비즈니스의 품격을 갖춘 대표 이그제큐티브 세단.',
-    deliveryLeadDays: 3,
-    minDriverAge: 26,
-    images: [IMG('benz-e300-1'), IMG('benz-e300-2'), IMG('benz-e300-3')],
-  },
-  {
-    id: 'bmw-520i',
-    brand: 'BMW',
-    brandKo: 'BMW',
-    model: '5시리즈 520i M 스포츠',
-    shortName: '520i M 스포츠',
-    category: '세단',
-    fuel: '가솔린',
-    year: 2024,
-    km: 11200,
-    monthly: 145,
-    isNew: true,
-    recommended: 3,
-    seats: 5,
-    color: '블랙 사파이어',
-    engine: '2.0L 트윈파워 터보 가솔린 + 48V · 8단 자동',
-    tagline: '스포티한 주행 감각과 넉넉한 실내를 갖춘 프리미엄 세단.',
-    deliveryLeadDays: 3,
-    minDriverAge: 26,
-    images: [IMG('bmw-520i-1'), IMG('bmw-520i-2'), IMG('bmw-520i-3')],
-  },
-  {
     id: 'tesla-model-3-highland',
     brand: 'Tesla',
     brandKo: '테슬라',
@@ -99,7 +57,7 @@ export const CARS = [
     km: 14800,
     monthly: 119,
     isNew: true,
-    recommended: 5,
+    recommended: 2,
     seats: 5,
     color: '울트라 레드',
     engine: '롱레인지 듀얼모터 AWD · 1회 충전 629km',
@@ -120,7 +78,7 @@ export const CARS = [
     km: 7800,
     monthly: 129,
     isNew: true,
-    recommended: 6,
+    recommended: 3,
     seats: 5,
     color: '폴라 화이트',
     engine: '듀얼모터 4MATIC · 1회 충전 400km · 7인승 옵션',
@@ -128,27 +86,6 @@ export const CARS = [
     deliveryLeadDays: 4,
     minDriverAge: 26,
     images: [IMG('benz-eqb300-1'), IMG('benz-eqb300-2')],
-  },
-  {
-    id: 'benz-glc300',
-    brand: 'Mercedes-Benz',
-    brandKo: '벤츠',
-    model: 'GLC 300 4MATIC',
-    shortName: 'GLC 300 4MATIC',
-    category: 'SUV',
-    fuel: '가솔린',
-    year: 2023,
-    km: 16200,
-    monthly: 149,
-    isNew: false,
-    recommended: 7,
-    seats: 5,
-    color: '하이테크 실버',
-    engine: '2.0L 터보 가솔린 + 48V 마일드 하이브리드 · 4MATIC',
-    tagline: '도심과 여행지 모두 어울리는 프리미엄 미드사이즈 SUV.',
-    deliveryLeadDays: 5,
-    minDriverAge: 26,
-    images: [IMG('benz-glc300-1'), IMG('benz-glc300-2')],
   },
   {
     id: 'tesla-model-y-lr-2023',
@@ -162,7 +99,7 @@ export const CARS = [
     km: 21300,
     monthly: 123,
     isNew: false,
-    recommended: 8,
+    recommended: 4,
     seats: 5,
     color: '솔리드 블랙',
     engine: '롱레인지 듀얼모터 AWD · 1회 충전 511km',
@@ -170,90 +107,6 @@ export const CARS = [
     deliveryLeadDays: 5,
     minDriverAge: 26,
     images: [IMG('tesla-model-y-lr-2023-1'), IMG('tesla-model-y-lr-2023-2')],
-  },
-  {
-    id: 'volvo-xc60',
-    brand: 'Volvo',
-    brandKo: '볼보',
-    model: 'XC60 B5 인스크립션',
-    shortName: 'XC60 B5',
-    category: 'SUV',
-    fuel: '가솔린',
-    year: 2023,
-    km: 18100,
-    monthly: 125,
-    isNew: false,
-    recommended: 9,
-    seats: 5,
-    color: '데님 블루',
-    engine: '2.0L 터보 가솔린 + 48V 마일드 하이브리드 · AWD',
-    tagline: '북유럽 감성의 안전한 SUV. 편안함을 가장 잘 아는 차.',
-    deliveryLeadDays: 4,
-    minDriverAge: 26,
-    images: [IMG('volvo-xc60-1'), IMG('volvo-xc60-2')],
-  },
-  {
-    id: 'bmw-x4',
-    brand: 'BMW',
-    brandKo: 'BMW',
-    model: 'X4 xDrive30i M 스포츠',
-    shortName: 'X4 xDrive30i',
-    category: 'SUV',
-    fuel: '가솔린',
-    year: 2022,
-    km: 34900,
-    monthly: 129,
-    isNew: false,
-    recommended: 10,
-    seats: 5,
-    color: '소피스토 그레이',
-    engine: '2.0L 트윈파워 터보 가솔린 · xDrive 상시사륜',
-    tagline: '쿠페 실루엣을 가진 SUV. 개성 있는 스타일을 원한다면.',
-    deliveryLeadDays: 5,
-    minDriverAge: 26,
-    images: [IMG('bmw-x4-1'), IMG('bmw-x4-2')],
-  },
-  {
-    id: 'benz-c200',
-    brand: 'Mercedes-Benz',
-    brandKo: '벤츠',
-    model: 'C 200 아방가르드',
-    shortName: 'C 200 아방가르드',
-    category: '세단',
-    fuel: '가솔린',
-    year: 2023,
-    km: 19500,
-    monthly: 119,
-    isNew: false,
-    recommended: 11,
-    seats: 5,
-    color: '폴라 화이트',
-    engine: '2.0L 터보 가솔린 + 48V 마일드 하이브리드',
-    tagline: '첫 프리미엄 세단으로 좋은 선택. 세련된 디자인과 안정된 승차감.',
-    deliveryLeadDays: 5,
-    minDriverAge: 26,
-    images: [IMG('benz-c200-1'), IMG('benz-c200-2')],
-  },
-  {
-    id: 'bmw-320i',
-    brand: 'BMW',
-    brandKo: 'BMW',
-    model: '3시리즈 320i M 스포츠',
-    shortName: '320i M 스포츠',
-    category: '세단',
-    fuel: '가솔린',
-    year: 2023,
-    km: 22700,
-    monthly: 115,
-    isNew: false,
-    recommended: 12,
-    seats: 5,
-    color: '포티마오 블루',
-    engine: '2.0L 트윈파워 터보 가솔린 · 8단 자동',
-    tagline: '운전이 즐거운 스포츠 세단의 기준.',
-    deliveryLeadDays: 4,
-    minDriverAge: 26,
-    images: [IMG('bmw-320i-1'), IMG('bmw-320i-2')],
   },
   {
     id: 'tesla-model-3-performance',
@@ -267,7 +120,7 @@ export const CARS = [
     km: 18600,
     monthly: 125,
     isNew: false,
-    recommended: 13,
+    recommended: 5,
     seats: 5,
     color: '펄 화이트',
     engine: '듀얼모터 AWD · 0→100km/h 3.3초 · 1회 충전 507km',
@@ -275,27 +128,6 @@ export const CARS = [
     deliveryLeadDays: 5,
     minDriverAge: 26,
     images: [IMG('tesla-model-3-performance-1'), IMG('tesla-model-3-performance-2')],
-  },
-  {
-    id: 'porsche-macan',
-    brand: 'Porsche',
-    brandKo: '포르쉐',
-    model: '마칸 2.0',
-    shortName: '마칸 2.0',
-    category: 'SUV',
-    fuel: '가솔린',
-    year: 2022,
-    km: 29800,
-    monthly: 169,
-    isNew: false,
-    recommended: 14,
-    seats: 5,
-    color: '크레용 그레이',
-    engine: '2.0L 터보 가솔린 · 7단 PDK · AWD',
-    tagline: 'SUV의 실용성에 포르쉐의 주행 감각을 담은 차.',
-    deliveryLeadDays: 7,
-    minDriverAge: 30,
-    images: [IMG('porsche-macan-1'), IMG('porsche-macan-2')],
   },
   {
     id: 'tesla-model-y-rwd',
@@ -309,7 +141,7 @@ export const CARS = [
     km: 32400,
     monthly: 119,
     isNew: false,
-    recommended: 15,
+    recommended: 6,
     seats: 5,
     color: '미드나이트 실버',
     engine: '후륜구동 싱글모터 · 1회 충전 455km',
@@ -320,75 +152,62 @@ export const CARS = [
   },
 ]
 
-export const HERO_IDS = ['tesla-model-y-juniper', 'benz-e300', 'bmw-520i']
+export const HERO_IDS = ['tesla-model-y-juniper', 'tesla-model-3-highland', 'benz-eqb300']
 
-// 전 14대 차량 주행 영상 (AI 생성 4~5초 · 16:9 · 음소거 루프 재생 · 고화질 720p H.264)
+// 전 6대 전기차 주행 영상 (AI 생성 4~5초 · 16:9 · 음소거 루프 재생 · 고화질 720p H.264)
 // - 일반 웹(dist에 .mp4 존재): HEAD 요청이 200이면 <video>로 .mp4 고화질 재생
 // - 미니앱(.mp4 업로드 불가): 같은 경로의 경량 .gif(480px · 팔레트 64색 · bayer2 디더)로 자동 대체
 export const CAR_VIDEOS = {
   'tesla-model-y-juniper': './videos/hero-model-y.mp4',
-  'benz-e300': './videos/hero-sedan.mp4',
-  'bmw-520i': './videos/hero-sedan-2.mp4',
   'tesla-model-3-highland': './videos/tesla-model-3-highland.mp4',
   'benz-eqb300': './videos/benz-eqb300.mp4',
-  'benz-glc300': './videos/benz-glc300.mp4',
   'tesla-model-y-lr-2023': './videos/tesla-model-y-lr-2023.mp4',
-  'volvo-xc60': './videos/volvo-xc60.mp4',
-  'bmw-x4': './videos/bmw-x4.mp4',
-  'benz-c200': './videos/benz-c200.mp4',
-  'bmw-320i': './videos/bmw-320i.mp4',
   'tesla-model-3-performance': './videos/tesla-model-3-performance.mp4',
-  'porsche-macan': './videos/porsche-macan.mp4',
   'tesla-model-y-rwd': './videos/tesla-model-y-rwd.mp4',
 }
 
-// 히어로 슬라이드 배경 주행 영상 (대표 3종 — CAR_VIDEOS에서 참조)
+// 히어로 슬라이드 배경 주행 영상 (대표 전기차 3종 — CAR_VIDEOS에서 참조)
 export const HERO_VIDEOS = {
   'tesla-model-y-juniper': CAR_VIDEOS['tesla-model-y-juniper'],
-  'benz-e300': CAR_VIDEOS['benz-e300'],
-  'bmw-520i': CAR_VIDEOS['bmw-520i'],
+  'tesla-model-3-highland': CAR_VIDEOS['tesla-model-3-highland'],
+  'benz-eqb300': CAR_VIDEOS['benz-eqb300'],
 }
 
 export const HERO_COPY = {
   'tesla-model-y-juniper': {
     kicker: '2025년형 · 신규 입고',
     headline: ['플릿에 바로 투입하는', 'Model Y 주니퍼'],
-    sub: '세금계산서 100% 발행·주행거리 무제한·전용 매니저 탁송. 법인·개인사업자 모두 같은 조건으로 플릿에 바로 투입할 수 있습니다.',
+    sub: '100% 전기차 플릿. 세금계산서 100% 발행·주행거리 무제한·전용 매니저 탁송. 법인·개인사업자 모두 같은 조건으로 플릿에 바로 투입할 수 있습니다.',
   },
-  'benz-e300': {
+  'tesla-model-3-highland': {
     kicker: '2024년형 · 신규 입고',
-    headline: ['임원의 이동을 위한', 'E 300 4MATIC'],
-    sub: '자동차세·정비·소모품까지 한 계약으로. 3개월 이후에는 위약금 없이 다른 차량으로 교체할 수 있는 임원 세단입니다.',
+    headline: ['1회 충전 629km, 멀리 가는 전기 세단', 'Model 3 하이랜드'],
+    sub: '자동차세·정비·소모품까지 한 계약으로. 3개월 이후에는 위약금 없이 다른 전기차로 교체할 수 있는 임원·영업용 전기 세단입니다.',
   },
-  'bmw-520i': {
+  'benz-eqb300': {
     kicker: '2024년형 · 신규 입고',
-    headline: ['도심 비즈니스의 기준', '520i M 스포츠'],
-    sub: '보증금 1개월·수도권 무료 탁송. 계약 전 실차 상태 점검표를 제공하고, 법인 비용처리와 세금계산서 발행을 함께 안내합니다.',
+    headline: ['7인승 옵션까지 고르는', 'EQB 300 4MATIC'],
+    sub: '보증금 1개월·수도권 무료 탁송. 1회 충전 400km 듀얼모터 4MATIC 전기 SUV로, 법인 비용처리와 세금계산서 발행을 함께 안내합니다.',
   },
 }
 
-export const BRANDS = ['Tesla', 'Mercedes-Benz', 'BMW', 'Volvo', 'Porsche']
+export const BRANDS = ['Tesla', 'Mercedes-Benz']
 
 export const BRAND_KO = {
   Tesla: '테슬라',
   'Mercedes-Benz': '벤츠',
-  BMW: 'BMW',
-  Volvo: '볼보',
-  Porsche: '포르쉐',
 }
 
 export const PRICE_RANGES = [
   { key: 'all', label: '전체', min: 0, max: Infinity },
   { key: 'under120', label: '120만 원 미만', min: 0, max: 120 },
   { key: '120to130', label: '120~130만 원', min: 120, max: 130 },
-  { key: '130to150', label: '130~150만 원', min: 130, max: 150 },
-  { key: 'over150', label: '150만 원 이상', min: 150, max: Infinity },
+  { key: 'over130', label: '130만 원 이상', min: 130, max: Infinity },
 ]
 
 export const CATEGORY_CHIPS = [
   { key: 'all', label: '전체' },
   { key: 'new', label: '새로 입고' },
-  { key: 'ev', label: '전기차(EV)' },
   { key: 'suv', label: 'SUV' },
   { key: 'sedan', label: '세단' },
 ]
@@ -400,8 +219,6 @@ export const SORT_OPTIONS = [
   { key: 'km-asc', label: '짧은 주행거리순' },
 ]
 
-// 도입 사례(Fleet case notes) — 일반 B2C 후기가 아닌 법인·개인사업자·프로젝트 팀의 B2B 운영 기록.
-// 업종/역할 배지 · 이용 차종 · 이용 기간/월 주행거리 · 도입 배경/운영 효과 · 핵심 포인트 태그를 함께 담습니다.
 export const REVIEW_SUMMARY = {
   score: 4.8,
   count: 1284,
@@ -443,24 +260,24 @@ export const REVIEWS = [
     background:
       '전국 현장 출장이 잦아 월 평균 3,500km 이상 주행. 기존 렌터카는 km 초과 요금이 매달 30만 원 넘게 붙었습니다.',
     effect:
-      '주행거리 무제한이라 초과 요금 0원. 세금계산서가 매월 자동 발행되고, 정기점검 일정도 전용 매니저가 잡아 줍니다.',
-    tags: ['주행거리 무제한', '세금계산서 100%', '현장 출장'],
+      '주행거리 무제한이라 초과 요금 0원. 세금계산서가 매월 자동 발행되고, 정기점검 일정도 전용 매니저가 잡아 줍니다. 기름값 대신 충전비만 나가니 유지비 부담도 크게 줄었습니다.',
+    tags: ['주행거리 무제한', '세금계산서 100%', '충전비 절감'],
   },
   {
     id: 'r2',
     caseNo: '02',
     badge: '스타트업 · 임원 의전',
     author: 'IT 스타트업 경영지원팀 · 김○○ 이사',
-    car: 'BMW 520i M 스포츠',
+    car: 'Tesla Model 3 하이랜드',
     term: '3개월',
     mileage: '월 1,800km',
     rating: 5,
     date: '2026.11.12',
     headline: '초기 자산 없이 임원 의전 세단 — 세금계산서 100% 비용처리, 3개월 뒤 다른 차종으로 교체',
     background:
-      '투자 유치 직후라 차량 구매로 초기 자본을 묶기 부담스러웠고, 대표·임원 의전용 세단이 필요했습니다.',
+      '투자 유치 직후라 차량 구매로 초기 자본을 묶기 부담스러웠고, 조용한 임원 의전용 세단이 필요했습니다.',
     effect:
-      '보증금 1개월분(145만 원)만으로 도입. 월 구독료 전액을 세금계산서로 처리하고, 3개월 뒤 E 300으로 교체를 예약했습니다.',
+      '보증금 1개월분(119만 원)만으로 도입. 월 구독료 전액을 세금계산서로 처리하고, 3개월 뒤 Model Y 주니퍼로 교체를 예약했습니다.',
     tags: ['초기 자산 0', '세금계산서 100%', '3개월 차종 교체'],
   },
   {
@@ -468,7 +285,7 @@ export const REVIEWS = [
     caseNo: '03',
     badge: '개인사업자',
     author: '브랜드 디자인 스튜디오 · 이○○ 대표',
-    car: 'Volvo XC60 B5',
+    car: 'Tesla Model Y RWD',
     term: '6개월',
     mileage: '월 2,200km',
     rating: 5,
@@ -477,15 +294,15 @@ export const REVIEWS = [
     background:
       '수주 변동이 큰 사업이라 36~48개월 장기렌트 약정과 중도 해지 위약금이 부담이었습니다.',
     effect:
-      '보증금 1개월분만 넣고 3개월 단위로 연장·교체. 이번 분기는 XC60을 연장했고, 다음 분기에는 마칸 교체를 검토 중입니다.',
-    tags: ['보증금 1개월분', '3개월 단위 운용', '중도 위약금 0'],
+      '보증금 1개월분만 넣고 3개월 단위로 연장·교체. 이번 분기는 Model Y RWD를 연장했고, 다음 분기에는 Model Y 주니퍼로 교체를 검토 중입니다. 1회 충전 455km면 시내·근교 미팅은 충전 한 번으로 충분합니다.',
+    tags: ['보증금 1개월분', '3개월 단위 운용', '1회 충전 455km'],
   },
   {
     id: 'r4',
     caseNo: '04',
     badge: '영업 · 외근 플릿',
     author: '제조업 영업본부 · 최○○ 팀장',
-    car: 'Tesla Model 3 하이랜드',
+    car: 'Tesla Model Y 롱레인지',
     term: '12개월',
     mileage: '월 2,800km',
     rating: 5,
@@ -494,7 +311,7 @@ export const REVIEWS = [
     background:
       '지방 영업 거점에 차량 2대를 옮겨야 했는데, 기존 탁송은 비용과 보험 세팅이 번거로웠습니다.',
     effect:
-      '전용 매니저가 원하는 날짜에 사무실 주차장으로 무료 탁송. 보험은 법인이 직접 가입해 임직원 한정 특약을 그대로 적용, 보험료를 아꼈습니다.',
+      '전용 매니저가 원하는 날짜에 사무실 주차장으로 무료 탁송. 보험은 법인이 직접 가입해 임직원 한정 특약을 그대로 적용, 보험료를 아꼈습니다. 1회 충전 511km로 지방 외근도 충전 걱정이 적습니다.',
     tags: ['수도권 무료 탁송', '보험 직접 가입', '법인 임직원 특약'],
   },
   {
@@ -502,7 +319,7 @@ export const REVIEWS = [
     caseNo: '05',
     badge: '전문직',
     author: '법무법인 · 윤○○ 파트너 변호사',
-    car: 'Porsche 마칸 2.0',
+    car: 'Tesla Model 3 퍼포먼스',
     term: '3개월',
     mileage: '월 1,200km',
     rating: 4,
@@ -511,7 +328,7 @@ export const REVIEWS = [
     background:
       '의뢰인과 사건 성격에 따라 차량 이미지가 중요해, 한 차종을 오래 타는 게 부담스러웠습니다.',
     effect:
-      '보증금 1개월분으로 마칸 2.0을 3개월 운영. 미팅이 몰리는 분기에만 쓰고, 다음 계약에서는 E 300으로 바꿔 탑니다.',
+      '보증금 1개월분으로 Model 3 퍼포먼스를 3개월 운영. 미팅이 몰리는 분기에만 쓰고, 다음 계약에서는 Model Y 주니퍼로 바꿔 탑니다. 전기차라 정비 일정이 거의 없는 점이 좋았습니다.',
     tags: ['보증금 1개월분', '3개월 교체', '의전 차량'],
   },
   {
@@ -519,17 +336,17 @@ export const REVIEWS = [
     caseNo: '06',
     badge: '스타트업 · 프로젝트 팀',
     author: '커머스 스타트업 운영팀 · 송○○ 팀장',
-    car: 'Mercedes-Benz GLC 300 4MATIC',
+    car: 'Mercedes-Benz EQB 300 4MATIC',
     term: '6개월',
     mileage: '월 2,100km',
     rating: 5,
     date: '2026.09.09',
     headline: '프로젝트 기간 6개월만 — 끝나는 달에 맞춰 반납까지 깔끔하게 마무리',
     background:
-      '신규 프로젝트로 파트너사 미팅과 지방 출장이 늘어 차량 1대가 추가로 필요했지만, 정식 리스는 48개월 약정이었습니다.',
+      '신규 프로젝트로 파트너사 미팅과 팀 이동이 늘어 차량 1대가 추가로 필요했지만, 정식 리스는 48개월 약정이었습니다.',
     effect:
-      '필요한 6개월만 계약하고 3개월 이후 위약금 없는 조건을 확인해 프로젝트 종료 달에 반납 예약. 6개월치 세금계산서 모두 비용처리했습니다.',
-    tags: ['6개월 기간 선택', '위약금 0 반납', '세금계산서 100%'],
+      '필요한 6개월만 계약하고 3개월 이후 위약금 없는 조건을 확인해 프로젝트 종료 달에 반납 예약. 7인승 옵션으로 팀 이동도 한 대로 해결했고, 6개월치 세금계산서 모두 비용처리했습니다.',
+    tags: ['6개월 기간 선택', '위약금 0 반납', '7인승 옵션'],
   },
 ]
 
@@ -568,12 +385,20 @@ export const PROCESS_STEPS = [
 
 export const FAQS = [
   {
+    q: 'MY GARAGE 차량은 모두 전기차인가요?',
+    a: '네. MY GARAGE는 100% 전기차 플릿입니다. 테슬라 Model Y·Model 3 5대와 메르세데스-EQB 300 4MATIC까지 전기차 6대만 운영하며, 내연기관·하이브리드 차량은 취급하지 않습니다.',
+  },
+  {
     q: '세금계산서 발행과 법인 비용처리가 되나요?',
     a: '네. 법인사업자와 개인사업자 모두 매월 구독료에 대한 세금계산서를 100% 발행합니다. 차량 성격과 업종에 따른 비용처리 기준은 전용 매니저가 상담 과정에서 안내해 드립니다.',
   },
   {
     q: '주행거리 제한이 정말 없나요?',
     a: '네. MY GARAGE 구독은 모든 차량 월 주행거리 무제한입니다. 다른 구독 서비스는 보통 월 1,000~2,000km 한도를 두고 초과분에 km당 100~300원을 받지만, 저희는 초과 요금이 없습니다.',
+  },
+  {
+    q: '전기차 충전은 어떻게 하나요?',
+    a: '충전은 고객님이 직접 하시며, 충전 요금은 월 구독료에 포함되지 않습니다. 완속·급속 충전 방법과 충전 카드 안내는 전용 매니저가 상담 단계에서 도와드립니다.',
   },
   {
     q: '3개월 이후 자유 반납은 어떻게 되나요?',
@@ -593,7 +418,7 @@ export const FAQS = [
   },
   {
     q: '자동차세 · 정기점검 · 소모품은 누가 부담하나요?',
-    a: '자동차세, 정기점검, 소모품 교체, 고장 수리, 정비 공임이 모두 구독료에 포함됩니다. 이용자가 따로 챙길 유지비는 연료(또는 충전) 비용뿐입니다.',
+    a: '자동차세, 정기점검, 소모품 교체, 고장 수리, 정비 공임이 모두 구독료에 포함됩니다. 전기차라 엔진오일 교체도 없어, 이용자가 따로 챙길 유지비는 충전 비용뿐입니다.',
   },
   {
     q: '이용 중에 다른 차로 바꿀 수 있나요?',

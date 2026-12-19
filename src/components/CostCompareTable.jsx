@@ -11,7 +11,8 @@ export default function CostCompareTable() {
         직접 보유 vs MY GARAGE 구독
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-ink-soft sm:text-[15px]">
-        같은 차를 내 돈으로 샀을 때 직접 챙겨야 하는 비용들. MY GARAGE 구독은 보험료를 뺀 나머지 항목이 월 구독료에 포함됩니다.
+        같은 전기차를 내 돈으로 샀을 때 직접 챙겨야 하는 비용들. MY GARAGE 구독은 보험료를 뺀 나머지 항목이 월 구독료에 포함됩니다.
+        충전 비용은 직접 부담하지만 유류비보다 훨씬 적게 듭니다.
       </p>
 
       <div className="mt-7 overflow-hidden rounded-3xl border border-line bg-white shadow-card" data-testid="cost-table">
@@ -56,7 +57,8 @@ export default function CostCompareTable() {
           <strong className="font-bold text-ink">직접 보유하면 연 250만 원 이상</strong>의 추가 지출이 생길 수 있습니다.
           <br />
           <span className="text-ink-mute">
-            * 위 금액은 수입 준중형~대형차 기준 평균 추정치이며 차량·운전 이력·지역에 따라 달라집니다.
+            * 위 금액은 프리미엄 전기차 기준 평균 추정치이며 차량·운전 이력·지역에 따라 달라집니다. 전기차는 엔진오일·배기 계통
+            정비가 없어 소모품 비용이 더 적습니다.
           </span>
         </div>
       </div>

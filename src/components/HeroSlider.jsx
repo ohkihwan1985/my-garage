@@ -143,7 +143,7 @@ export default function HeroSlider() {
                     <span className="h-1.5 w-6 rounded-full bg-brand-bright" aria-hidden="true" />
                     MY GARAGE
                     <span className="hidden font-medium normal-case tracking-normal text-white/50 sm:inline">
-                      · 프리미엄 모빌리티 플릿
+                      · 100% 전기차 모빌리티 플릿
                     </span>
                   </p>
 

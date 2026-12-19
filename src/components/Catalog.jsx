@@ -89,12 +89,12 @@ export default function Catalog() {
         {/* 섹션 헤더 + 도입 사례 요약 배지 */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Fleet lineup</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Fleet lineup · 100% EV</p>
             <h2 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl">
-              플릿에 바로 투입할 수 있는 14대
+              플릿에 바로 투입할 수 있는 전기차 6대
             </h2>
             <p className="mt-2 text-sm text-ink-soft sm:text-[15px]">
-              전기차부터 수입 프리미엄 SUV까지 — 모든 요금은 월 구독료이며, 법인·개인사업자 모두 같은 조건입니다.
+              테슬라 Model Y·Model 3, 메르세데스-EQB까지 100% 전기차만 — 모든 요금은 월 구독료이며, 법인·개인사업자 모두 같은 조건입니다.
             </p>
           </div>
 
