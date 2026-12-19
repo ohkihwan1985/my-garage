@@ -33,13 +33,13 @@ export default function CarCard({ car }) {
     <article
       data-testid={`car-card-${car.id}`}
       data-car-id={car.id}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-float"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-float"
     >
       <Link
         to={`/cars/${car.id}`}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block aspect-[16/10] overflow-hidden bg-mist"
+        className="relative block aspect-[16/9] overflow-hidden bg-ink"
       >
         {clip ? (
           showVideo ? (
@@ -55,7 +55,7 @@ export default function CarCard({ car }) {
               aria-hidden="true"
               tabIndex={-1}
               data-testid={`car-video-${car.id}`}
-              className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
+              className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
             />
           ) : (
             <img
@@ -63,7 +63,7 @@ export default function CarCard({ car }) {
               alt=""
               loading="lazy"
               data-testid={`car-gif-${car.id}`}
-              className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
+              className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
             />
           )
         ) : (
@@ -74,12 +74,13 @@ export default function CarCard({ car }) {
             className="h-full w-full object-cover"
           />
         )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-obsidian/70 to-transparent" />
         {car.isNew ? (
-          <span className="absolute left-3 top-3 rounded-full bg-mint px-2.5 py-1 text-xs font-bold text-ink shadow-sm">
+          <span className="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold text-white shadow-sm shadow-brand/30 ring-1 ring-brand-bright/40">
             새로 입고
           </span>
         ) : null}
-        <span className="absolute bottom-3 left-3 rounded-full bg-ink/65 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
+        <span className="absolute bottom-3 left-3 rounded-full bg-obsidian/70 px-2.5 py-1 text-[10px] font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur">
           {car.fuel === 'EV' ? '전기차 (EV)' : car.fuel} · {car.category}
         </span>
       </Link>
@@ -102,11 +103,16 @@ export default function CarCard({ car }) {
       </button>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand">
-          {car.brand}
-          <span className="font-medium normal-case tracking-normal text-ink-mute">· {BRAND_KO[car.brand]}</span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand">
+            {car.brand}
+            <span className="font-medium normal-case tracking-normal text-ink-mute">· {BRAND_KO[car.brand]}</span>
+          </div>
+          <span className="shrink-0 rounded-full bg-mist px-2 py-0.5 text-[10px] font-semibold text-ink-soft ring-1 ring-line">
+            세금계산서 발행
+          </span>
         </div>
-        <h3 className="mt-1 text-[17px] font-bold leading-snug tracking-tight">
+        <h3 className="mt-1.5 text-[17px] font-bold leading-snug tracking-tight">
           <Link
             to={`/cars/${car.id}`}
             data-testid={`car-link-${car.id}`}
@@ -115,20 +121,33 @@ export default function CarCard({ car }) {
             {car.brandKo} {car.model}
           </Link>
         </h3>
-        <p className="mt-1.5 text-[13px] text-ink-mute">
-          {car.year}년형 · {km(car.km)} · {car.seats}인승
-        </p>
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-5">
+        {/* 쇼룸 데이터 시트 — 연식 · 주행거리 · 승차 인원 */}
+        <dl className="mt-3.5 grid grid-cols-3 divide-x divide-line overflow-hidden rounded-xl border border-line bg-mist/70 text-center">
+          <div className="px-2 py-2">
+            <dt className="text-[10px] font-semibold text-ink-mute">연식</dt>
+            <dd className="mt-0.5 text-[12px] font-bold tabular">{car.year}년형</dd>
+          </div>
+          <div className="px-2 py-2">
+            <dt className="text-[10px] font-semibold text-ink-mute">주행거리</dt>
+            <dd className="mt-0.5 text-[12px] font-bold tabular">{km(car.km)}</dd>
+          </div>
+          <div className="px-2 py-2">
+            <dt className="text-[10px] font-semibold text-ink-mute">승차</dt>
+            <dd className="mt-0.5 text-[12px] font-bold tabular">{car.seats}인승</dd>
+          </div>
+        </dl>
+
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4 pb-0.5">
           <div>
             <p className="text-[11px] font-medium text-ink-mute">월 구독료</p>
             <p className="mt-0.5 text-[22px] font-extrabold leading-none tracking-tight">
               월 {man(car.monthly)}
-          </p>
+            </p>
           </div>
           <span className="pointer-events-none inline-flex items-center gap-1 pb-0.5 text-[13px] font-semibold text-brand">
             자세히 보기
-            <IconArrowRight className="h-4 w-4" />
+            <IconArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
           </span>
         </div>
       </div>

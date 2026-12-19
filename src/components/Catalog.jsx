@@ -16,7 +16,7 @@ const DEFAULT_FILTERS = { category: 'all', brand: 'all', price: 'all' }
 
 const chipBase =
   'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-semibold transition sm:text-sm'
-const chipOn = 'border-ink bg-ink text-white shadow-sm'
+const chipOn = 'border-brand bg-brand text-white shadow-sm shadow-brand/20'
 const chipOff = 'border-line bg-white text-ink-soft hover:border-ink/30 hover:text-ink'
 
 function matchesCategory(car, category) {
@@ -89,12 +89,12 @@ export default function Catalog() {
         {/* 섹션 헤더 + 후기 요약 배지 */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Lineup</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Fleet lineup</p>
             <h2 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl">
-              지금 바로 탈 수 있는 차
+              플릿에 바로 투입할 수 있는 14대
             </h2>
             <p className="mt-2 text-sm text-ink-soft sm:text-[15px]">
-              전기차부터 수입 프리미엄 SUV까지 {CARS.length}대. 모든 가격은 월 구독료입니다.
+              전기차부터 수입 프리미엄 SUV까지 — 모든 요금은 월 구독료이며, 법인·개인사업자 모두 같은 조건입니다.
             </p>
           </div>
 
@@ -113,7 +113,7 @@ export default function Catalog() {
                     'grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold text-white ring-2 ring-white',
                     i === 0 && 'bg-brand',
                     i === 1 && 'bg-ink',
-                    i === 2 && 'bg-mint-dark',
+                    i === 2 && 'bg-titanium',
                   )}
                 >
                   {ch}

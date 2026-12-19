@@ -175,10 +175,31 @@ try {
 
   // 1) 메인 페이지 기본
   check('홈: 타이틀에 MY GARAGE·마이개러지', (await page.title()).includes('MY GARAGE') && (await page.title()).includes('마이개러지'), await page.title())
-  check('브랜드: 헤더 로고 MY GARAGE', (await page.textContent('header')).includes('MY GARAGE') && (await page.textContent('header')).includes('내 차고의 프리미엄 차량 구독'))
+  check('브랜드: 헤더 로고 MY GARAGE', (await page.textContent('header')).includes('MY GARAGE') && (await page.textContent('header')).includes('법인·임원 모빌리티 플릿'))
   check('브랜드: 히어로 브랜드 라인', (await page.textContent('[data-testid="hero-brand-line"]')).includes('MY GARAGE') && (await page.textContent('[data-testid="hero-brand-line"]')).includes('프리미엄'))
   const footerText = await page.textContent('footer')
-  check('브랜드: 푸터 콘셉트 문구', footerText.includes('내 차고에서 원하는 차를 바꿔 꺼내 타는 프리미엄 차량 구독') && footerText.includes('© 2026 MY GARAGE') && footerText.includes('마이개러지'))
+  check('브랜드: 푸터 콘셉트 문구', footerText.includes('법인·개인사업자를 위한 프리미엄 모빌리티 플릿') && footerText.includes('© 2026 MY GARAGE') && footerText.includes('마이개러지'))
+  // 무브쉐어 차별화 — 에디토리얼 스플릿 히어로 · 플릿 지표 밴드 · 형광 민트 제거
+  check('차별화: 히어로 에디토리얼 스플릿 레이아웃', (await page.getAttribute('[data-testid="hero-slider"]', 'data-layout')) === 'editorial-split')
+  const fleetText = await page.textContent('[data-testid="fleet-standard"]')
+  check(
+    '차별화: 플릿 스탠다드 지표 4개(14대·초과 0원·세금계산서 100%·3개월 교체)',
+    ['14', '주행거리 초과 요금', '세금계산서 발행', '100', '3', '교체'].every((k) => fleetText.includes(k)),
+  )
+  const mintLeft = await page.evaluate(() => {
+    const bad = ['rgb(89, 240, 195)', 'rgb(79, 255, 176)', 'rgb(31, 94, 255)']
+    const off = []
+    for (const el of document.querySelectorAll('*')) {
+      const s = getComputedStyle(el)
+      for (const v of [s.color, s.backgroundColor, s.borderTopColor, s.outlineColor]) {
+        if (bad.includes(v)) off.push(el.tagName + ':' + v)
+      }
+    }
+    return off.slice(0, 5)
+  })
+  check('차별화: 형광 민트·구 파랑 하드코딩 색상 잔재 0', mintLeft.length === 0, mintLeft.join(', '))
+  const logoStroke = await page.getAttribute('header svg path', 'stroke')
+  check('차별화: 로고 M 마크 코발트/아이스 블루(#60a5fa)', logoStroke === '#60a5fa', String(logoStroke))
   check('브랜드: 임시 브랜드명 잔재 없음(홈)', !(await page.evaluate(() => document.body.innerText.includes('MOVELAB') || document.body.innerHTML.includes('MOVELAB'))))
   check('홈: 히어로 슬라이더 표시', await page.isVisible('[data-testid="hero-slider"]'))
   check('홈: 차량 카드 14대', (await page.locator('[data-testid="car-grid"] article').count()) === 14)
@@ -344,8 +365,22 @@ try {
   check('상세: 조건 — 보증금 145만 원', condText.includes('145만 원'))
   check('상세: 조건 — 종합보험', condText.includes('종합보험'))
 
-  // 주행거리 계산기
+  // 주행거리 계산기 — 사이드-바이-사이드 비교 매트릭스(대시보드형)
   await page.locator('[data-testid="range-slider"]').scrollIntoViewIfNeeded()
+  check(
+    '계산기: 2열 사이드-바이-사이드 비교 매트릭스(테이블)',
+    await page.evaluate(() => {
+      const other = document.querySelector('[data-testid="other-cost-card"]')
+      const ours = document.querySelector('[data-testid="our-cost-card"]')
+      return (
+        !!other && !!ours && other.tagName === 'TH' && ours.tagName === 'TH' &&
+        other.parentElement === ours.parentElement &&
+        !!other.closest('table') && other.closest('table') === ours.closest('table') &&
+        document.querySelector('[data-testid="other-annual-cost"]').tagName === 'TD' &&
+        document.querySelector('[data-testid="our-annual-cost"]').tagName === 'TD'
+      )
+    }),
+  )
   check('계산기: 기본 2,500km', (await page.textContent('[data-testid="range-value"]')).trim() === '월 2,500km')
   check('계산기: 2,500km 타사 연간 1,920,000원', (await page.textContent('[data-testid="other-annual-cost"]')).trim() === '1,920,000원', await page.textContent('[data-testid="other-annual-cost"]'))
   check('계산기: 2,500km 우리 연간 0원', (await page.textContent('[data-testid="our-annual-cost"]')).trim() === '0원')

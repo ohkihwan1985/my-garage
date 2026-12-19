@@ -4,21 +4,25 @@
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --color-ink: #0a0e17;
-  --color-ink-2: #1b2233;
-  --color-ink-soft: #4b5568;
-  --color-ink-mute: #8a93a6;
-  --color-mist: #f4f6fa;
-  --color-line: #e4e8f0;
-  --color-brand: #1f5eff;
-  --color-brand-dark: #1548d1;
-  --color-brand-soft: #e9f0ff;
-  --color-mint: #59f0c3;
-  --color-mint-dark: #0d8f6b;
-  --color-amber: #ffb020;
+  /* Mobility + Professional palette — deep obsidian / space navy · titanium slate · single cobalt accent */
+  --color-ink: #0f172a;
+  --color-ink-2: #1e293b;
+  --color-obsidian: #0b0f17;
+  --color-graphite: #1f2937;
+  --color-titanium: #334155;
+  --color-ink-soft: #475569;
+  --color-ink-mute: #64748b;
+  --color-mist: #f8fafc;
+  --color-mist-2: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-brand: #1d4ed8;
+  --color-brand-dark: #1e40af;
+  --color-brand-bright: #60a5fa;
+  --color-brand-soft: #eff6ff;
+  --color-amber: #f59e0b;
 
-  --shadow-card: 0 1px 2px rgba(10, 14, 23, 0.04), 0 12px 32px -12px rgba(10, 14, 23, 0.18);
-  --shadow-float: 0 8px 40px rgba(10, 14, 23, 0.22);
+  --shadow-card: 0 1px 2px rgba(11, 15, 23, 0.04), 0 12px 32px -12px rgba(11, 15, 23, 0.16);
+  --shadow-float: 0 8px 40px rgba(11, 15, 23, 0.22);
 
   --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.2s ease-out both;
@@ -70,8 +74,8 @@
   }
 
   ::selection {
-    background: var(--color-mint);
-    color: var(--color-ink);
+    background: var(--color-brand);
+    color: #ffffff;
   }
 }
 
@@ -121,10 +125,10 @@
   border-radius: 999px;
   background: linear-gradient(
     to right,
-    var(--color-mint) 0%,
-    var(--color-mint) var(--range-progress, 50%),
-    rgba(255, 255, 255, 0.18) var(--range-progress, 50%),
-    rgba(255, 255, 255, 0.18) 100%
+    var(--color-brand-bright) 0%,
+    var(--color-brand-bright) var(--range-progress, 50%),
+    rgba(255, 255, 255, 0.14) var(--range-progress, 50%),
+    rgba(255, 255, 255, 0.14) 100%
   );
   outline: none;
   cursor: pointer;
@@ -158,5 +162,5 @@
 }
 
 .range-slider:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px rgba(89, 240, 195, 0.5);
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.55);
 }

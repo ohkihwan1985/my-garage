@@ -129,8 +129,8 @@ export default function ApplyModal({ car, open, onClose }) {
     >
       <ModalHeader
         titleId="apply-title"
-        title={step === 'done' ? '신청 완료' : 'MY GARAGE 간편 구독 신청'}
-        subtitle={step === 'done' ? '아래 내용으로 접수되었습니다.' : '30초면 충분합니다. 영업일 1일 이내에 연락드립니다.'}
+        title={step === 'done' ? '신청 완료' : 'MY GARAGE 구독 신청'}
+        subtitle={step === 'done' ? '아래 내용으로 접수되었습니다.' : '전용 매니저가 영업일 1일 이내에 연락드립니다.'}
         onClose={onClose}
       />
 
@@ -323,7 +323,7 @@ export default function ApplyModal({ car, open, onClose }) {
                 aria-invalid={!!errors.agree}
                 aria-describedby={errors.agree ? 'apply-agree-err' : undefined}
                 data-testid="apply-agree"
-                className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded accent-[#1f5eff]"
+                className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded accent-[#1d4ed8]"
               />
               <span className="text-[13px] leading-relaxed text-ink-soft">
                 <strong className="font-bold text-ink">[필수]</strong> 구독 신청 및 상담을 위해 이용약관 및 개인정보
@@ -394,12 +394,12 @@ export default function ApplyModal({ car, open, onClose }) {
         </form>
       ) : (
         <div ref={successRef} tabIndex={-1} className="overflow-y-auto px-5 py-7 text-center outline-none sm:px-6" data-testid="apply-success">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-mint text-ink">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand text-white shadow-lg shadow-brand/25 ring-4 ring-brand-soft">
             <IconCheck className="h-8 w-8" />
           </div>
           <h3 className="mt-4 text-xl font-extrabold tracking-tight">MY GARAGE 구독 신청이 접수되었습니다</h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-            담당 매니저가 <strong className="font-bold text-ink">영업일 1일 이내</strong>에
+            전용 매니저가 <strong className="font-bold text-ink">영업일 1일 이내</strong>에
             <br />
             <strong className="font-bold text-ink">{created?.phone}</strong> 번호로 연락드립니다.
           </p>

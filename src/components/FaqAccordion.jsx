@@ -6,7 +6,7 @@ export default function FaqAccordion({ items, idPrefix = 'faq', defaultOpen = 0 
   const [open, setOpen] = useState(defaultOpen)
 
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white shadow-card">
+    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-card">
       {items.map((item, i) => {
         const isOpen = open === i
         const panelId = `${idPrefix}-panel-${i}`
@@ -21,7 +21,10 @@ export default function FaqAccordion({ items, idPrefix = 'faq', defaultOpen = 0 
               className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[15px] font-bold tracking-tight transition hover:bg-mist/60 sm:px-6 sm:text-base"
             >
               <span className="flex items-start gap-3">
-                <span className="mt-0.5 text-sm font-extrabold text-brand" aria-hidden="true">
+                <span
+                  className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-brand-soft text-[10px] font-extrabold text-brand"
+                  aria-hidden="true"
+                >
                   Q
                 </span>
                 {item.q}
@@ -38,7 +41,7 @@ export default function FaqAccordion({ items, idPrefix = 'faq', defaultOpen = 0 
               )}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 pl-[46px] text-sm leading-relaxed text-ink-soft sm:px-6 sm:pb-6 sm:pl-[50px]">
+                <p className="px-5 pb-5 pl-[48px] text-sm leading-relaxed text-ink-soft sm:px-6 sm:pb-6 sm:pl-[52px]">
                   {item.a}
                 </p>
               </div>

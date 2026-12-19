@@ -6,7 +6,7 @@ const COLS = 'grid grid-cols-[1.1fr_1fr_0.95fr] items-center gap-2 sm:grid-cols-
 export default function CostCompareTable() {
   return (
     <section aria-labelledby="cost-title">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Cost compare</p>
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Total cost matrix</p>
       <h2 id="cost-title" className="mt-2 text-[26px] font-extrabold leading-tight tracking-tight sm:text-[32px]">
         직접 보유 vs MY GARAGE 구독
       </h2>
@@ -15,11 +15,11 @@ export default function CostCompareTable() {
       </p>
 
       <div className="mt-7 overflow-hidden rounded-3xl border border-line bg-white shadow-card" data-testid="cost-table">
-        <div className={`${COLS} bg-ink px-4 py-4 text-[11px] font-bold text-white sm:px-6 sm:text-sm`}>
+        <div className={`${COLS} bg-obsidian px-4 py-4 text-[11px] font-bold text-white sm:px-6 sm:text-sm`}>
           <span>비용 항목</span>
-          <span className="text-white/70">직접 보유 시</span>
-          <span className="flex items-center gap-1.5 text-mint">
-            <span className="hidden h-1.5 w-1.5 rounded-full bg-mint sm:inline-block" />
+          <span className="text-white/55">직접 보유 시</span>
+          <span className="flex items-center gap-1.5 text-brand-bright">
+            <span className="hidden h-1.5 w-1.5 rounded-full bg-brand-bright sm:inline-block" />
             MY GARAGE 구독
           </span>
         </div>
@@ -29,7 +29,7 @@ export default function CostCompareTable() {
             key={row.item}
             data-testid={`cost-row-${i}`}
             className={`${COLS} border-t border-line px-4 py-3.5 text-[12px] sm:px-6 sm:py-4 sm:text-sm ${
-              i % 2 === 1 ? 'bg-mist/50' : 'bg-white'
+              i % 2 === 1 ? 'bg-mist/70' : 'bg-white'
             }`}
           >
             <div>
@@ -39,7 +39,7 @@ export default function CostCompareTable() {
             <p className="font-medium text-ink-soft">{row.direct}</p>
             <div>
               {row.included ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-mint/35 px-2 py-1 text-[10px] font-bold text-mint-dark sm:px-2.5 sm:text-xs">
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-1 text-[10px] font-bold text-brand ring-1 ring-brand/15 sm:px-2.5 sm:text-xs">
                   <IconCheck className="h-3 w-3" />
                   구독료 포함
                 </span>

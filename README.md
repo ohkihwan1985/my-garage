@@ -1,7 +1,7 @@
 # MY GARAGE (마이개러지) — 차량 구독 사이트 1차 프로토타입(MVP)
 
-내 차고에서 원하는 차를 바꿔 꺼내 타는 프리미엄 차량 구독 서비스의 1단계 MVP입니다.
-무브쉐어(move-share.com)를 벤치마킹했으며, 별도 외부 API 키 없이 `npm install` → `npm run build` → `npm run preview` 로 바로 실행됩니다.
+법인·개인사업자를 위한 프리미엄 모빌리티 플릿 서비스의 1단계 MVP입니다.
+별도 외부 API 키 없이 `npm install` → `npm run build` → `npm run preview` 로 바로 실행됩니다.
 
 > 브랜드명은 **MY GARAGE (마이개러지)** 로 확정되었습니다. 차량 이미지는 AI로 생성한 예시 이미지(webp)이며,
 > 요금·후기·조건은 예시 데이터입니다. 실제 계약·결제·본인인증은 이뤄지지 않습니다.
@@ -10,6 +10,8 @@
 
 - Vite 7 + React 19 + React Router 7
 - Tailwind CSS 4 (`@tailwindcss/vite`) — 디자인 토큰은 `src/index.css`의 `@theme`
+  - 모빌리티 + 프로페셔널 팔레트: 딥 옵시디언/스페이스 네이비(`#0B0F17` · `#0F172A` · `#111827`) + 티타늄 슬레이트 보더(`#1F2937` · `#334155`) + 단일 코발트 액센트(`#1D4ED8` / 다크 배경 위 `#60A5FA`) · 라이트 영역은 `#FFFFFF` + 쿨 그레이(`#F8FAFC` · `#F1F5F9`) + 딥 차콜 텍스트(`#0F172A`)
+  - 형광 민트 계열 색상은 토큰·클래스·SVG(로고 포함) 전부에서 제거
 - 상태 저장: 브라우저 `localStorage` (찜·신청·문의) — `src/lib/store.js`
 - 아이콘: 인라인 SVG (`src/components/Icons.jsx`) — 외부 CDN 없음
 - 이미지: `public/images/*.webp` 33장 (차량 외관·실내·라이프스타일, 모두 로컬 에셋)
@@ -44,13 +46,14 @@ E2E 스크립트는 Chromium 경로를 `CHROMIUM_PATH` 환경변수로 바꿀 �
 
 ## 주요 컴포넌트
 
-- `HeroSlider` — 대표 차량 3종(Model Y 주니퍼 · E 300 · 520i M 스포츠) 자동/수동 슬라이드 + MY GARAGE 브랜드 라인. 슬라이드 배경 `<video autoPlay muted loop playsInline poster>`(주행 영상) + 크로스페이드·돌리(스케일) 전환, `prefers-reduced-motion`이면 포스터 이미지로 대체
+- `HeroSlider` — 에디토리얼 스플릿 히어로(왼쪽 카피 + 오른쪽 미디어 쇼케이스). 대표 차량 3종(Model Y 주니퍼 · E 300 · 520i M 스포츠) 자동/수동 슬라이드 + "프리미엄 모빌리티 플릿" 브랜드 라인. 슬라이드 배경 `<video autoPlay muted loop playsInline poster>`(주행 영상), `prefers-reduced-motion`이면 포스터 이미지로 대체
+- `TrustStrip` — Fleet standard 지표 밴드(14대 · 주행거리 초과 0원 · 세금계산서 100% · 3개월 이후 교체)
 - `Catalog` — 정렬(추천순/낮은 가격순/높은 가격순/짧은 주행거리순) · 칩(전체/새로 입고/전기차(EV)/SUV/세단) · 브랜드 · 월 구독료 범위
-- `CarCard` — **전 14대 차종 주행 영상 카드**(`CAR_VIDEOS`의 `.mp4` → HEAD 200이면 `<video autoPlay muted loop playsInline poster>`, 미니앱은 `.gif` 대체), 찜 하트 토글(localStorage), `새로 입고` 뱃지
+- `CarCard` — **전 14대 차종 주행 영상 카드**(`CAR_VIDEOS`의 `.mp4` → HEAD 200이면 `<video autoPlay muted loop playsInline poster>`, 미니앱은 `.gif` 대체), 쇼룸 데이터 시트(연식·주행거리·승차 인원) + 세금계산서 발행 태그, 찜 하트 토글(localStorage), `새로 입고` 뱃지
 - `Gallery` — 상세 이미지 슬라이더(화살표·썸네일·키보드 ←/→)
-- `RangeCalculator` — 월 500~4,000km 슬라이더, 타사(월 1,700km 한도 · 초과 1km당 200원 가정) 연간 초과 비용 vs 0원
+- `RangeCalculator` — 주행거리 벤치마크 대시보드: 왼쪽 컴팩트 옵시디언 컨트롤 타일(월 500~4,000km 슬라이더) + 오른쪽 2열 사이드-바이-사이드 비교 매트릭스(타사 평균 1,700km 한도·초과 1km당 200원 vs MY GARAGE 무제한) + 연간 절약 요약 바
 - `CostCompareTable` — 직접 보유 vs 구독 포함 비교(자동차세·정기점검·소모품·고장 수리·정비 공임·배송비·주행거리 초과는 포함, 보험료는 고객 직접 가입)
-- `ProcessSteps` — 신청부터 받기까지 6단계
+- `ProcessSteps` — Fleet onboarding 6단계 매트릭스(전용 매니저 배정·세금계산서 발행·전용 매니저 탁송)
 - `FaqAccordion` — 접근성 있는 아코디언(`aria-expanded`/`aria-controls`)
 - `BottomBar` — 상세 하단 고정 바(월 구독료 · 배송 시작일 · `이 차로 신청하기`)
 - `ApplyModal` — 간편 구독 신청(이름 · 휴대폰 · 이용 기간 3/6/12/24/36개월 · 희망 배송일 · 배송 지역 · 메모 · 약관/개인정보 동의 체크) → 검증 → localStorage 저장 → 접수 완료 화면
@@ -79,7 +82,7 @@ E2E 스크립트는 Chromium 경로를 `CHROMIUM_PATH` 환경변수로 바꿀 �
 
 ## 검증
 
-- `npm run test:e2e` — 160개 체크(메인·히어로 3종·히어로 `<video>` 3개·카드 14대 `<video>` 주행 영상·미니앱 시뮬레이션(.mp4 불가 → GIF 대체)·디펜더 미노출·월 구독료 구간 4구간·필터/정렬·상세·갤러리·계산기·비교표·FAQ·신청 폼 검증/제출/저장·내 신청 취소/삭제·문의·찜·모바일 뷰포트 가로 스크롤 없음·콘솔/페이지 에러 0·4xx/5xx 0)
+- `npm run test:e2e` — 212개 체크(메인·에디토리얼 히어로 3종·히어로 `<video>` 3개·플릿 지표·형광 민트 잔재 0·카드 14대 `<video>` 주행 영상·미니앱 시뮬레이션(.mp4 불가 → GIF 대체)·월 구독료 구간 4구간·필터/정렬·상세·갤러리·계산기 비교 매트릭스/슬라이더·비교표·온보딩 6단계·FAQ·신청 폼 검증/제출/저장·내 신청 취소/삭제·문의·찜·모바일 뷰포트 가로 스크롤 없음·콘솔/페이지 에러 0·4xx/5xx 0)
 - 스크린샷 산출물
   - `/workspace/downloads/car-sub-mvp-desktop.png` (1280×800)
   - `/workspace/downloads/car-sub-mvp-mobile.png` (390×844)

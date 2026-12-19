@@ -113,7 +113,7 @@ export default function CarDetailPage() {
           <div className="lg:col-span-5">
             <div className="flex flex-wrap items-center gap-2">
               {car.isNew ? (
-                <span className="rounded-full bg-mint px-2.5 py-1 text-xs font-bold text-ink">새로 입고</span>
+                <span className="rounded-full bg-brand px-2.5 py-1 text-xs font-bold text-white shadow-sm shadow-brand/30 ring-1 ring-brand-bright/40">새로 입고</span>
               ) : null}
               <span className="rounded-full border border-line px-2.5 py-1 text-xs font-semibold text-ink-soft">
                 {car.category}
@@ -131,19 +131,24 @@ export default function CarDetailPage() {
             </h1>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{car.tagline}</p>
 
-            <div className="mt-6 rounded-3xl bg-mist p-5">
+            <div className="mt-6 rounded-3xl bg-obsidian p-5 text-white ring-1 ring-titanium/60">
               <div className="flex items-end justify-between gap-3">
                 <div>
-                  <p className="text-xs font-medium text-ink-mute">월 구독료</p>
+                  <p className="text-xs font-medium text-white/55">월 구독료</p>
                   <p className="mt-1 text-[34px] font-extrabold leading-none tracking-tight" data-testid="detail-price">
                     월 {man(car.monthly)}
                   </p>
                 </div>
-                <p className="text-right text-xs leading-relaxed text-ink-mute">
+                <p className="text-right text-xs leading-relaxed text-white/55">
                   보증금 {man(car.monthly)}
                   <br />
                   (1개월분 · 반납 후 정산)
                 </p>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-titanium/50 pt-3.5 text-[11px] font-semibold text-white/70">
+                <span className="rounded-full bg-white/[0.06] px-2.5 py-1 ring-1 ring-titanium/70">세금계산서 100% 발행</span>
+                <span className="rounded-full bg-white/[0.06] px-2.5 py-1 ring-1 ring-titanium/70">전용 매니저 탁송</span>
+                <span className="rounded-full bg-white/[0.06] px-2.5 py-1 ring-1 ring-titanium/70">주행거리 무제한</span>
               </div>
             </div>
 
@@ -199,14 +204,14 @@ export default function CarDetailPage() {
               </button>
             </div>
             <p className="mt-2.5 text-center text-xs text-ink-mute">
-              신청 후 영업일 1일 이내 담당 매니저가 연락드립니다.
+              신청 후 영업일 1일 이내 전용 매니저가 연락드립니다. 세금계산서 발행·법인 결제 조건도 함께 안내해 드립니다.
             </p>
           </div>
         </div>
 
         {/* 핵심 조건표 + 차량 제원 */}
         <section className="mt-14 scroll-mt-24" aria-labelledby="condition-title">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Key conditions</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Terms at a glance</p>
           <h2 id="condition-title" className="mt-2 text-[26px] font-extrabold leading-tight tracking-tight sm:text-[32px]">
             핵심 조건
           </h2>
@@ -294,7 +299,7 @@ export default function CarDetailPage() {
       {/* 고객 후기 */}
       <Reviews
         limit={3}
-        heading="구독 고객 후기"
+        heading="플릿 운영 후기"
         sub={null}
       />
 

@@ -224,11 +224,11 @@ export function IconTrash({ className = 'h-5 w-5', ...rest }) {
 export function LogoMark({ className = 'h-8 w-8' }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect width="64" height="64" rx="16" fill="#0a0e17" />
+      <rect width="64" height="64" rx="16" fill="#111827" />
       <path
         d="M14 44V22l10 12 8-12 8 12 10-12v22"
         fill="none"
-        stroke="#59f0c3"
+        stroke="#60a5fa"
         strokeWidth="6"
         strokeLinecap="round"
         strokeLinejoin="round"

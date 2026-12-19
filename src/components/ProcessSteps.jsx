@@ -2,55 +2,66 @@ import { PROCESS_STEPS, IMG } from '../data/cars.js'
 
 const LIFESTYLE = [
   { src: IMG('life-charging'), title: '밤에도 편하게 충전', desc: '전기차 구독의 충전 안내까지 챙겨드립니다.' },
-  { src: IMG('life-handover'), title: '수도권 무료 문 앞 배송', desc: '원하는 날짜에 집 앞까지, 추가 비용 없이.' },
-  { src: IMG('life-highway'), title: '주말이면 조금 먼 곳으로', desc: '주행거리 무제한이라 더 멀리 다녀와도 됩니다.' },
+  { src: IMG('life-handover'), title: '전용 매니저 문 앞 탁송', desc: '원하는 날짜에 사무실·집 앞까지, 추가 비용 없이.' },
+  { src: IMG('life-highway'), title: '주행거리 무제한 플릿', desc: '임원 이동이 많은 달에도 초과 요금이 없습니다.' },
 ]
 
 export default function ProcessSteps({ withLifestyle = true }) {
   return (
     <section id="process" className="scroll-mt-20 bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">How it works</p>
-        <h2 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl">
-          신청부터 받기까지, 6단계
-        </h2>
-        <p className="mt-2 max-w-xl text-sm text-ink-soft sm:text-[15px]">
-          서류와 정비는 저희가 하고, 보험은 직접 가입하실 수 있게 안내해 드립니다. 간편 신청 후 평균 3~7일이면 원하는 날짜에 차를 받아 보세요.
-        </p>
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* 왼쪽: 온보딩 안내 */}
+          <div className="lg:col-span-4">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Fleet onboarding</p>
+            <h2 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl">
+              계약부터 탁송까지,
+              <br />
+              6단계 온보딩
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft sm:text-[15px]">
+              서류와 정비는 저희가 챙깁니다. 전용 매니저가 세금계산서 발행과 법인 결제 조건까지 한 번에 안내하며,
+              간편 신청 후 평균 3~7일이면 원하는 날짜에 차량을 인도받을 수 있습니다.
+            </p>
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-mist px-3.5 py-2 text-xs font-semibold text-ink-soft ring-1 ring-line">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+              법인 · 개인사업자 동일 절차
+            </div>
+          </div>
 
-        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="process-steps">
-          {PROCESS_STEPS.map((s, i) => (
-            <li
-              key={s.step}
-              data-testid={`process-step-${i + 1}`}
-              className="relative rounded-3xl border border-line bg-white p-6 shadow-card"
-            >
-              <span className="text-sm font-extrabold tracking-wider text-brand">{s.step}</span>
-              <h3 className="mt-2 text-lg font-bold tracking-tight">{s.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{s.desc}</p>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-5 top-5 text-4xl font-extrabold leading-none text-brand-soft"
-              >
-                {s.step}
-              </span>
-            </li>
-          ))}
-        </ol>
+          {/* 오른쪽: 6단계 매트릭스 */}
+          <ol
+            className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:col-span-8"
+            data-testid="process-steps"
+          >
+            {PROCESS_STEPS.map((s, i) => (
+              <li key={s.step} data-testid={`process-step-${i + 1}`} className="bg-white p-5 sm:p-6">
+                <div className="flex items-center gap-2.5">
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-obsidian text-[11px] font-extrabold tracking-wider text-brand-bright tabular">
+                    {s.step}
+                  </span>
+                  <span className="h-px flex-1 bg-line" aria-hidden="true" />
+                </div>
+                <h3 className="mt-3 text-[16px] font-bold tracking-tight sm:text-[17px]">{s.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-ink-soft sm:text-sm">{s.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
 
         {withLifestyle ? (
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {LIFESTYLE.map((item) => (
-              <figure key={item.src} className="group relative overflow-hidden rounded-3xl bg-ink">
+              <figure key={item.src} className="group relative overflow-hidden rounded-2xl bg-obsidian ring-1 ring-titanium/50">
                 <img
                   src={item.src}
                   alt={item.title}
                   loading="lazy"
                   className="h-52 w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 sm:h-60"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/60 to-transparent p-5 pt-12 text-white">
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-transparent p-5 pt-12 text-white">
                   <p className="text-base font-bold">{item.title}</p>
-                  <p className="mt-0.5 text-xs text-white/75">{item.desc}</p>
+                  <p className="mt-0.5 text-xs text-white/70">{item.desc}</p>
                 </figcaption>
               </figure>
             ))}

@@ -35,7 +35,7 @@ export default function Header({ onContact }) {
           <span className="flex flex-col leading-none">
             <span className="text-[16px] font-extrabold tracking-tight sm:text-[19px]">MY GARAGE</span>
             <span className="mt-0.5 hidden text-[10px] font-medium tracking-wide text-ink-mute sm:block">
-              내 차고의 프리미엄 차량 구독
+              법인·임원 모빌리티 플릿
             </span>
           </span>
         </Link>

@@ -12,7 +12,7 @@ import {
   IconInfo,
 } from './Icons.jsx'
 
-const DEFAULT_TITLE = 'MY GARAGE 마이개러지 | 내 차고에서 꺼내 타는 프리미엄 차량 구독'
+const DEFAULT_TITLE = 'MY GARAGE 마이개러지 | 법인·개인사업자 프리미엄 모빌리티 플릿'
 
 /** **굵게** 표시를 지원하는 인라인 텍스트 */
 function Inline({ text }) {
@@ -430,22 +430,22 @@ export default function LegalLayout({ doc }) {
             </div>
 
             {/* 고객센터 · 홈 이동 */}
-            <div className="mt-6 rounded-3xl bg-ink p-6 text-white sm:p-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mint">MY GARAGE 고객센터</p>
+            <div className="mt-6 rounded-3xl bg-obsidian p-6 text-white ring-1 ring-titanium/50 sm:p-7">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-bright">MY GARAGE 고객센터</p>
               <h2 className="mt-1.5 text-lg font-extrabold tracking-tight">문서 내용이 궁금하신가요?</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-white/65">
-                전화 또는 이메일로 문의해 주시면 담당 매니저가 안내해 드립니다. {doc.title}에 관한 문의도 환영합니다.
+              <p className="mt-1.5 text-sm leading-relaxed text-white/60">
+                전화 또는 이메일로 문의해 주시면 전용 매니저가 안내해 드립니다. {doc.title}에 관한 문의도 환영합니다.
               </p>
               <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center gap-2 font-bold text-white hover:text-mint">
-                  <IconPhone className="h-4 w-4 text-mint" />
+                <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center gap-2 font-bold text-white hover:text-brand-bright">
+                  <IconPhone className="h-4 w-4 text-brand-bright" />
                   {COMPANY.phone}
                 </a>
-                <span className="inline-flex items-center gap-2 text-white/70">
-                  <IconChat className="h-4 w-4 text-mint" />
+                <span className="inline-flex items-center gap-2 text-white/65">
+                  <IconChat className="h-4 w-4 text-brand-bright" />
                   {COMPANY.hours}
                 </span>
-                <span className="text-white/70">{COMPANY.email}</span>
+                <span className="text-white/65">{COMPANY.email}</span>
               </div>
               <p className="mt-4 text-xs leading-relaxed text-white/40">
                 운영 주체: {LEGAL_META.operator} · {LEGAL_META.operatorNote} · 사업자등록번호: {LEGAL_META.bizNumber}
@@ -454,7 +454,7 @@ export default function LegalLayout({ doc }) {
                 <Link
                   to="/"
                   data-testid="legal-home-bottom"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-mint px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-white"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2.5 text-sm font-bold text-white ring-1 ring-brand-bright/40 transition hover:bg-brand-dark"
                 >
                   홈으로 돌아가기
                   <IconArrowRight className="h-4 w-4" />

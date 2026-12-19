@@ -44,14 +44,14 @@ export default function ContactModal({ open, onClose }) {
       <ModalHeader
         titleId="contact-title"
         title={created ? '문의 접수 완료' : '문의하기'}
-        subtitle={created ? '영업일 1일 이내에 연락드립니다.' : '궁금한 점을 남겨주시면 MY GARAGE 담당 매니저가 연락드립니다.'}
+        subtitle={created ? '영업일 1일 이내에 연락드립니다.' : '궁금한 점을 남겨주시면 MY GARAGE 전용 매니저가 연락드립니다.'}
         onClose={onClose}
       />
 
       <div className="overflow-y-auto px-5 py-5 sm:px-6 sm:py-6" data-testid="contact-body">
         {created ? (
           <div className="py-4 text-center" data-testid="contact-success">
-            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-mint text-ink">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand text-white shadow-lg shadow-brand/25 ring-4 ring-brand-soft">
               <IconCheck className="h-8 w-8" />
             </div>
             <h3 className="mt-4 text-xl font-extrabold tracking-tight">문의가 접수되었습니다</h3>
@@ -165,7 +165,7 @@ export default function ContactModal({ open, onClose }) {
                   aria-invalid={!!errors.agree}
                   aria-describedby={errors.agree ? 'contact-agree-err' : undefined}
                   data-testid="contact-agree"
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded accent-[#1f5eff]"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded accent-[#1d4ed8]"
                 />
                 <span className="text-[13px] leading-relaxed text-ink-soft">
                   <strong className="font-bold text-ink">[필수]</strong> 문의 접수 및 응대를 위한 개인정보 수집·이용에
