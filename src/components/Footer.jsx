@@ -78,7 +78,28 @@ export default function Footer() {
           예시이며, 차량 이미지는 AI로 생성한 예시 이미지입니다.
         </div>
 
-        <p className="mt-8 text-xs text-white/35">© 2026 MY GARAGE. Prototype. All rights reserved.</p>
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <nav aria-label="약관 및 정책" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/65">
+            <Link to="/terms" data-testid="footer-terms" className="font-semibold text-white transition hover:text-mint">
+              이용약관
+            </Link>
+            <Link
+              to="/privacy"
+              data-testid="footer-privacy"
+              className="font-semibold text-white transition hover:text-mint"
+            >
+              개인정보처리방침
+            </Link>
+            <Link to="/policy" data-testid="footer-policy" className="font-semibold text-white transition hover:text-mint">
+              구독 운영정책
+            </Link>
+          </nav>
+          <p className="text-xs text-white/35">© 2026 MY GARAGE. Prototype. All rights reserved.</p>
+        </div>
+
+        <p className="mt-4 text-xs leading-relaxed text-white/35" data-testid="footer-operator">
+          운영 주체: MY GARAGE(마이개러지) · 법인 설립 및 사업자등록 준비 중 · 사업자등록번호: 운영 준비 중 (법인 설립 예정)
+        </p>
       </div>
     </footer>
   )

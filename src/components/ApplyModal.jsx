@@ -41,6 +41,7 @@ export default function ApplyModal({ car, open, onClose }) {
   const [deliveryDate, setDeliveryDate] = useState('')
   const [region, setRegion] = useState('서울')
   const [memo, setMemo] = useState('')
+  const [agreed, setAgreed] = useState(false)
   const [errors, setErrors] = useState({})
   const [step, setStep] = useState('form')
   const [created, setCreated] = useState(null)
@@ -58,6 +59,7 @@ export default function ApplyModal({ car, open, onClose }) {
     setDeliveryDate(toISODate(earliestDelivery(car.deliveryLeadDays)))
     setRegion('서울')
     setMemo('')
+    setAgreed(false)
     setErrors({})
     setStep('form')
     setCreated(null)
@@ -76,11 +78,12 @@ export default function ApplyModal({ car, open, onClose }) {
     if (!deliveryDate) next.deliveryDate = '희망 배송일을 선택해 주세요.'
     else if (deliveryDate < minDate) next.deliveryDate = `가장 빠른 배송일은 ${dateKo(new Date(minDate))}입니다.`
     if (!region) next.region = '배송 지역을 선택해 주세요.'
+    if (!agreed) next.agree = '이용약관 및 개인정보처리방침에 동의해 주세요.'
     return next
   }
 
   const focusFirstError = (errs) => {
-    const order = ['name', 'phone', 'deliveryDate', 'region']
+    const order = ['name', 'phone', 'deliveryDate', 'region', 'agree']
     const firstKey = order.find((k) => errs[k])
     if (!firstKey || !formRef.current) return
     const el = formRef.current.querySelector(`[name="${firstKey}"]`)
@@ -304,6 +307,62 @@ export default function ApplyModal({ car, open, onClose }) {
                 className={cn(fieldBase, fieldOk, 'resize-none')}
               />
             </div>
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-line bg-white p-4" data-testid="apply-consent">
+            <label htmlFor="apply-agree" className="flex cursor-pointer items-start gap-2.5">
+              <input
+                id="apply-agree"
+                name="agree"
+                type="checkbox"
+                checked={agreed}
+                onChange={(e) => {
+                  setAgreed(e.target.checked)
+                  if (errors.agree) setErrors((p) => ({ ...p, agree: undefined }))
+                }}
+                aria-invalid={!!errors.agree}
+                aria-describedby={errors.agree ? 'apply-agree-err' : undefined}
+                data-testid="apply-agree"
+                className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded accent-[#1f5eff]"
+              />
+              <span className="text-[13px] leading-relaxed text-ink-soft">
+                <strong className="font-bold text-ink">[필수]</strong> 구독 신청 및 상담을 위해 이용약관 및 개인정보
+                수집·이용에 동의합니다.
+              </span>
+            </label>
+            <p className="mt-1.5 pl-[28px] text-[12px] leading-relaxed text-ink-mute">
+              전문 열람:{' '}
+              <a
+                href="#/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="apply-link-terms"
+                className="font-semibold text-brand underline underline-offset-2 hover:text-brand-dark"
+              >
+                이용약관
+              </a>
+              {' · '}
+              <a
+                href="#/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="apply-link-privacy"
+                className="font-semibold text-brand underline underline-offset-2 hover:text-brand-dark"
+              >
+                개인정보처리방침
+              </a>
+              {' · '}
+              <a
+                href="#/policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="apply-link-policy"
+                className="font-semibold text-brand underline underline-offset-2 hover:text-brand-dark"
+              >
+                구독 운영정책
+              </a>
+            </p>
+            <FieldError id="apply-agree-err">{errors.agree}</FieldError>
           </div>
 
           <div className="mt-5 rounded-2xl border border-line bg-mist/60 p-4 text-[13px]">

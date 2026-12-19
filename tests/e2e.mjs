@@ -420,6 +420,18 @@ try {
   await page.locator('[data-testid="apply-form"]').evaluate((el) => { el.scrollTop = 0 })
   await page.waitForTimeout(500)
   await page.screenshot({ path: path.join(SHOTS, 'apply-modal-desktop.png') })
+
+  // 약관·개인정보 동의 체크 없이 제출 → 오류
+  await page.click('[data-testid="apply-submit"]')
+  await page.waitForTimeout(120)
+  const agreeErrText = (await page.locator('[role="alert"]').allTextContents()).join(' | ')
+  check('신청 모달: 약관·개인정보 동의 미체크 시 오류', agreeErrText.includes('동의해 주세요') && !(await page.isVisible('[data-testid="apply-success"]')), agreeErrText)
+  check('신청 모달: 동의 영역·전문 링크 3종(#/terms·#/privacy·#/policy)', (await page.isVisible('[data-testid="apply-consent"]')) && (await page.getAttribute('[data-testid="apply-link-terms"]', 'href')) === '#/terms' && (await page.getAttribute('[data-testid="apply-link-privacy"]', 'href')) === '#/privacy' && (await page.getAttribute('[data-testid="apply-link-policy"]', 'href')) === '#/policy')
+  await page.locator('[data-testid="apply-consent"]').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(200)
+  await page.screenshot({ path: path.join(SHOTS, 'apply-consent-desktop.png') })
+  await page.check('[data-testid="apply-agree"]')
+  check('신청 모달: 동의 체크 시 오류 메시지 해제', (await page.locator('#apply-agree-err').count()) === 0)
   await page.click('[data-testid="apply-submit"]')
   await page.waitForSelector('[data-testid="apply-success"]')
   check('신청 모달: 제출 → 완료 화면', await page.isVisible('[data-testid="apply-success"]'))
@@ -475,6 +487,11 @@ try {
   await page.fill('[data-testid="contact-name"]', '오기환')
   await page.fill('[data-testid="contact-phone"]', '01062923216')
   await page.fill('[data-testid="contact-message"]', 'Model Y 주니퍼 12개월 구독료와 배송 가능일이 궁금합니다.')
+  await page.click('[data-testid="contact-submit"]')
+  await page.waitForTimeout(120)
+  check('문의: 개인정보 동의 미체크 시 오류', (await page.locator('[role="alert"]').allTextContents()).join(' ').includes('동의해 주세요') && !(await page.isVisible('[data-testid="contact-success"]')))
+  check('문의: 개인정보처리방침 링크(#/privacy)', (await page.getAttribute('[data-testid="contact-link-privacy"]', 'href')) === '#/privacy')
+  await page.check('[data-testid="contact-agree"]')
   await page.click('[data-testid="contact-submit"]')
   await page.waitForSelector('[data-testid="contact-success"]')
   check('문의: 접수 완료 화면', await page.isVisible('[data-testid="contact-success"]'))
@@ -634,6 +651,109 @@ try {
   await page.goto(`${BASE}/#/cars/does-not-exist`, { waitUntil: 'networkidle' })
   check('404: 없는 차량 → NotFound', await page.isVisible('[data-testid="not-found"]'))
 
+  // ============================================== 약관·개인정보·구독 운영정책 페이지
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('footer')
+  check(
+    '푸터: 약관·정책 링크 3종(#/terms·#/privacy·#/policy)',
+    (await page.getAttribute('[data-testid="footer-terms"]', 'href')) === '#/terms' &&
+      (await page.getAttribute('[data-testid="footer-privacy"]', 'href')) === '#/privacy' &&
+      (await page.getAttribute('[data-testid="footer-policy"]', 'href')) === '#/policy',
+  )
+  check('푸터: 운영 주체 표기(가짜 사업자번호 없음)', (await page.textContent('[data-testid="footer-operator"]')).includes('운영 준비 중') && !/\d{3}-\d{2}-\d{5}/.test(await page.textContent('footer')))
+
+  // 이용약관 — 푸터 링크 클릭으로 진입
+  await page.click('[data-testid="footer-terms"]')
+  await page.waitForURL('**/#/terms')
+  await page.waitForSelector('[data-testid="legal-page"][data-doc="terms"]')
+  check('약관: 푸터 클릭 → #/terms 렌더', page.url().endsWith('/#/terms') && (await page.textContent('[data-testid="legal-title"]')).trim() === '이용약관')
+  check('약관: 브라우저 타이틀', (await page.title()).includes('이용약관') && (await page.title()).includes('MY GARAGE'), await page.title())
+  check('약관: 시행일·버전 표기', (await page.textContent('[data-testid="legal-effective-date"]')).trim() === '2026년 12월 19일' && (await page.textContent('[data-testid="legal-page"]')).includes('v1.0'))
+  check('약관: 프로토타입 안내', (await page.textContent('[data-testid="legal-prototype-notice"]')).includes('프로토타입'))
+  const termsText = await page.textContent('[data-testid="legal-article"]')
+  check(
+    '약관: 필수 항목 포함(목적·자격·계약 성립·요금·보증금·금지행위·해지·면책·분쟁)',
+    ['목적', '이용 자격', '계약의 성립', '요금', '보증금', '금지행위', '전대', '유상운송', '개조', '해지', '면책', '분쟁'].every((k) => termsText.includes(k)),
+  )
+  check('약관: 운전면허·연령 기준(만 26세/만 30세) 기재', termsText.includes('운전면허') && termsText.includes('만 26세') && termsText.includes('만 30세'))
+  check('약관: 조항 섹션 17개', (await page.locator('[data-testid="legal-article"] section').count()) === 17, `${await page.locator('[data-testid="legal-article"] section').count()}개`)
+  check('약관: 데스크톱 목차 17개', (await page.locator('[data-testid^="toc-desktop-"]').count()) === 17)
+  check('약관: 가짜 사업자번호 없음 · 운영 준비 중 표기', !/\d{3}-\d{2}-\d{5}/.test(termsText) && termsText.includes('운영 준비 중'))
+  await page.screenshot({ path: path.join(SHOTS, 'legal-terms-desktop.png') })
+
+  // 목차 클릭 → 해당 조항으로 스크롤 + 해시 라우팅
+  await page.click('[data-testid="toc-desktop-termination"]')
+  await page.waitForTimeout(350)
+  const termSecPos = await page.evaluate(() => {
+    const r = document.getElementById('termination').getBoundingClientRect()
+    return { top: r.top, vh: window.innerHeight, hash: location.hash }
+  })
+  check('약관: 목차 클릭 → #/terms#termination 스크롤', page.url().endsWith('#/terms#termination') && termSecPos.top >= 0 && termSecPos.top < termSecPos.vh, JSON.stringify(termSecPos))
+  check('약관: 스크롤 위치에 따라 목차 활성 항목 갱신', (await page.getAttribute('[data-testid="toc-desktop-termination"]', 'aria-current')) === 'location')
+
+  // 상단 뒤로 가기 → 직전 화면(홈)
+  await page.click('[data-testid="legal-back-top"]')
+  await page.waitForSelector('[data-testid="hero-slider"]')
+  await page.waitForLoadState('networkidle').catch(() => {})
+  await page.waitForTimeout(200)
+  check('약관: 뒤로 가기 → 홈 복귀', await page.evaluate(() => (location.hash === '' || location.hash === '#/') && !!document.querySelector('[data-testid="hero-slider"]')), page.url())
+
+  // 다른 문서 이동 (탭·하단 링크)
+  await page.waitForTimeout(200)
+  await page.goto(`${BASE}/#/privacy`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('[data-testid="legal-page"][data-doc="privacy"]')
+  check('개인정보: #/privacy 렌더', (await page.textContent('[data-testid="legal-title"]')).trim() === '개인정보처리방침')
+  await page.reload({ waitUntil: 'networkidle' })
+  check('개인정보: 새로고침(직접 진입) 정상', await page.isVisible('[data-testid="legal-page"][data-doc="privacy"]'))
+  const privacyText = await page.textContent('[data-testid="legal-article"]')
+  check(
+    '개인정보: 필수 항목 포함(수집 항목·목적·보유 기간·제3자 제공·위탁·권리·문의처)',
+    ['이름', '휴대폰 번호', '수집·이용 목적', '보유 및 이용 기간', '제3자 제공', '처리의 위탁', '정보주체의 권리', '파기', '안전성 확보', '개인정보 보호책임자', '문의처'].every((k) => privacyText.includes(k)),
+  )
+  check('개인정보: 상담·신청 입력 항목 기준(이용 기간·배송일·지역·문의 내용)', ['희망 이용 기간', '희망 배송일', '배송 지역', '문의 내용'].every((k) => privacyText.includes(k)))
+  check('개인정보: 프로토타입은 브라우저 로컬 저장·외부 미전송 안내', privacyText.includes('로컬 저장소') && (await page.textContent('[data-testid="legal-prototype-notice"]')).includes('외부로 전송되지 않습니다'))
+  check('개인정보: 고객센터 연락처(Footer와 동일)', privacyText.includes('1600-0000') && privacyText.includes('hello@mygarage.kr'))
+  check('개인정보: 처리방침 문의처(보호책임자) 섹션', await page.isVisible('#officer'))
+  await page.screenshot({ path: path.join(SHOTS, 'legal-privacy-desktop.png') })
+
+  await page.click('[data-testid="legal-tab-policy"]')
+  await page.waitForURL('**/#/policy')
+  await page.waitForSelector('[data-testid="legal-page"][data-doc="policy"]')
+  check('운영정책: 문서 탭 → #/policy 렌더', (await page.textContent('[data-testid="legal-title"]')).trim() === '구독 운영정책')
+  const policyText = await page.textContent('[data-testid="legal-article"]')
+  check(
+    '운영정책: 필수 항목 포함(최소 3개월·보증금 1개월분·보험 직접 가입·주행거리 무제한·정비·사고·과태료)',
+    ['최소 이용기간', '3개월', '보증금', '1개월분', '직접 가입', '주행거리 무제한', '정비', '소모품', '사고', '과태료', '범칙금', '환급'].every((k) => policyText.includes(k)),
+  )
+  check('운영정책: 중도 해지·위약금 기준', policyText.includes('중도 해지') && policyText.includes('위약금'))
+  check('운영정책: 보험료 구독료 미포함(별도)', policyText.includes('월 구독료에 보험료는 포함되지 않습니다'))
+  check('운영정책: 조항 섹션 12개', (await page.locator('[data-testid="legal-article"] section').count()) === 12, `${await page.locator('[data-testid="legal-article"] section').count()}개`)
+  await page.screenshot({ path: path.join(SHOTS, 'legal-policy-desktop.png') })
+
+  // 다른 문서 카드(하단) → 이용약관
+  await page.click('[data-testid="legal-other-terms"]')
+  await page.waitForURL('**/#/terms')
+  await page.waitForSelector('[data-testid="legal-page"][data-doc="terms"]')
+  check('약관: 하단 다른 문서 카드로 이동', (await page.textContent('[data-testid="legal-title"]')).trim() === '이용약관')
+
+  // 하단 홈으로 돌아가기
+  await page.click('[data-testid="legal-home-bottom"]')
+  await page.waitForSelector('[data-testid="hero-slider"]')
+  await page.waitForLoadState('networkidle').catch(() => {})
+  await page.waitForTimeout(200)
+  check('약관: 하단 홈으로 돌아가기 → 홈', page.url().endsWith('/#/'), page.url())
+
+  // 직접 진입(해시 URL 새로 열기) + 뒤로 가기 fallback → 홈
+  await page.waitForTimeout(200)
+  await page.goto(`${BASE}/#/policy`, { waitUntil: 'networkidle' })
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.waitForSelector('[data-testid="legal-page"][data-doc="policy"]')
+  await page.click('[data-testid="legal-back-top"]')
+  await page.waitForSelector('[data-testid="hero-slider"]')
+  await page.waitForLoadState('networkidle').catch(() => {})
+  await page.waitForTimeout(200)
+  check('운영정책: 직접 진입 후 뒤로 가기 → 홈 fallback', await page.evaluate(() => (location.hash === '' || location.hash === '#/') && !!document.querySelector('[data-testid="hero-slider"]')), page.url())
+
   // ============================================== 미니앱 시뮬레이션 (.mp4 서빙 불가 → GIF 대체)
   {
     const simCtx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
@@ -705,6 +825,7 @@ try {
   await m.fill('[data-testid="apply-phone"]', '01062923216')
   await m.click('[data-testid="apply-term-12"]')
   await m.selectOption('[data-testid="apply-region"]', '서울')
+  await m.check('[data-testid="apply-agree"]')
   await m.click('[data-testid="apply-submit"]')
   await m.waitForSelector('[data-testid="apply-success"]')
   check('모바일: 신청 완료 화면', await m.isVisible('[data-testid="apply-success"]'))
@@ -715,6 +836,45 @@ try {
 
   const mStored = await m.evaluate(() => JSON.parse(localStorage.getItem('mygarage.applications.v1') || '[]'))
   check('모바일: 신청 1건 저장(Model Y 주니퍼)', mStored.length === 1 && mStored[0].carId === 'tesla-model-y-juniper' && mStored[0].term === 12)
+
+  // ============================================== 모바일 — 약관·개인정보·운영정책
+  for (const [slug, title] of [
+    ['terms', '이용약관'],
+    ['privacy', '개인정보처리방침'],
+    ['policy', '구독 운영정책'],
+  ]) {
+    await m.goto(`${BASE}/#/${slug}`, { waitUntil: 'networkidle' })
+    await m.waitForSelector(`[data-testid="legal-page"][data-doc="${slug}"]`)
+    const ov = await m.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }))
+    check(`모바일 ${title}: 가로 스크롤 없음`, ov.sw <= ov.iw, JSON.stringify(ov))
+    check(`모바일 ${title}: 제목·시행일 표시`, (await m.textContent('[data-testid="legal-title"]')).trim() === title && (await m.textContent('[data-testid="legal-effective-date"]')).trim() === '2026년 12월 19일')
+    check(`모바일 ${title}: 본문 렌더(조항 10개 이상)`, (await m.locator('[data-testid="legal-article"] section').count()) >= 10)
+  }
+
+  // 모바일 약관 — 접힘 목차 → 펼침 → 조항 이동 → 자동 접힘 → 홈
+  await m.goto(`${BASE}/#/terms`, { waitUntil: 'networkidle' })
+  await m.waitForSelector('[data-testid="legal-page"][data-doc="terms"]')
+  check('모바일 약관: 목차 카드 접힘 상태', await m.isVisible('[data-testid="toc-mobile-details"]') && !(await m.evaluate(() => document.querySelector('[data-testid="toc-mobile-details"]').hasAttribute('open'))))
+  await m.click('[data-testid="toc-mobile-details"] summary')
+  await m.waitForTimeout(150)
+  await m.click('[data-testid="toc-mobile-prohibited"]')
+  await m.waitForTimeout(350)
+  const mSecPos = await m.evaluate(() => {
+    const r = document.getElementById('prohibited').getBoundingClientRect()
+    return { top: r.top, vh: window.innerHeight, open: document.querySelector('[data-testid="toc-mobile-details"]').hasAttribute('open') }
+  })
+  check('모바일 약관: 목차 링크 → 금지행위 조항 스크롤', m.url().endsWith('#/terms#prohibited') && mSecPos.top >= 0 && mSecPos.top < mSecPos.vh, JSON.stringify(mSecPos))
+  check('모바일 약관: 조항 이동 후 목차 자동 접힘', mSecPos.open === false)
+  await m.waitForTimeout(200)
+  await m.screenshot({ path: path.join(SHOTS, 'legal-terms-mobile.png') })
+  await m.click('[data-testid="legal-home-top"]')
+  await m.waitForSelector('[data-testid="hero-slider"]')
+  await m.waitForLoadState('networkidle').catch(() => {})
+  await m.waitForTimeout(200)
+  check('모바일 약관: 홈 이동 동선', m.url().endsWith('/#/'), m.url())
+  await m.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await m.waitForTimeout(200)
+  await m.screenshot({ path: path.join(SHOTS, 'legal-terms-mobile-top.png') })
 
   // ============================================== 스크린샷 (깨끗한 상태에서)
   // 데스크톱 메인

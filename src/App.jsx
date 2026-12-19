@@ -7,6 +7,9 @@ import HomePage from './pages/HomePage.jsx'
 import CarDetailPage from './pages/CarDetailPage.jsx'
 import WishlistPage from './pages/WishlistPage.jsx'
 import ApplicationsPage from './pages/ApplicationsPage.jsx'
+import TermsPage from './pages/TermsPage.jsx'
+import PrivacyPage from './pages/PrivacyPage.jsx'
+import PolicyPage from './pages/PolicyPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 /** 라우트 변경 시 스크롤 처리: 해시가 있으면 해당 섹션으로, 없으면 페이지 맨 위로 */
@@ -52,6 +55,9 @@ export default function App() {
           <Route path="/cars/:id" element={<CarDetailPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/applications" element={<ApplicationsPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/policy" element={<PolicyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

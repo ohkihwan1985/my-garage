@@ -12,6 +12,7 @@ export default function ContactModal({ open, onClose }) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [message, setMessage] = useState('')
+  const [agreed, setAgreed] = useState(false)
   const [errors, setErrors] = useState({})
   const [created, setCreated] = useState(null)
 
@@ -20,6 +21,7 @@ export default function ContactModal({ open, onClose }) {
     setName('')
     setPhone('')
     setMessage('')
+    setAgreed(false)
     setErrors({})
     setCreated(null)
   }, [open])
@@ -30,6 +32,7 @@ export default function ContactModal({ open, onClose }) {
     if (name.trim().length < 2) errs.name = '이름을 2자 이상 입력해 주세요.'
     if (!isValidPhone(phone)) errs.phone = '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)'
     if (message.trim().length < 5) errs.message = '문의 내용을 5자 이상 입력해 주세요.'
+    if (!agreed) errs.agree = '개인정보 수집·이용에 동의해 주세요.'
     setErrors(errs)
     if (Object.keys(errs).length > 0) return
     const inquiry = addInquiry({ name: name.trim(), phone, message: message.trim() })
@@ -146,6 +149,51 @@ export default function ContactModal({ open, onClose }) {
                 />
                 {errors.message ? <p className="mt-1.5 text-[13px] font-medium text-rose-500">{errors.message}</p> : null}
               </div>
+            </div>
+
+            <div className="mt-4 rounded-2xl border border-line bg-white p-4" data-testid="contact-consent">
+              <label htmlFor="contact-agree" className="flex cursor-pointer items-start gap-2.5">
+                <input
+                  id="contact-agree"
+                  name="agree"
+                  type="checkbox"
+                  checked={agreed}
+                  onChange={(e) => {
+                    setAgreed(e.target.checked)
+                    if (errors.agree) setErrors((p) => ({ ...p, agree: undefined }))
+                  }}
+                  aria-invalid={!!errors.agree}
+                  aria-describedby={errors.agree ? 'contact-agree-err' : undefined}
+                  data-testid="contact-agree"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded accent-[#1f5eff]"
+                />
+                <span className="text-[13px] leading-relaxed text-ink-soft">
+                  <strong className="font-bold text-ink">[필수]</strong> 문의 접수 및 응대를 위한 개인정보 수집·이용에
+                  동의합니다.
+                </span>
+              </label>
+              <p className="mt-1.5 pl-[28px] text-[12px] leading-relaxed text-ink-mute">
+                <a
+                  href="#/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="contact-link-privacy"
+                  className="font-semibold text-brand underline underline-offset-2 hover:text-brand-dark"
+                >
+                  개인정보처리방침
+                </a>
+                에서 수집 항목과 보유 기간을 확인할 수 있습니다.
+              </p>
+              {errors.agree ? (
+                <p
+                  id="contact-agree-err"
+                  role="alert"
+                  className="mt-1.5 flex items-center gap-1 text-[13px] font-medium text-rose-500"
+                >
+                  <span aria-hidden="true">ⓘ</span>
+                  {errors.agree}
+                </p>
+              ) : null}
             </div>
 
             <button

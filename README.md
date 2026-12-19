@@ -37,6 +37,9 @@ E2E 스크립트는 Chromium 경로를 `CHROMIUM_PATH` 환경변수로 바꿀 �
 | `/cars/:id` | 차량 상세 (갤러리 · 핵심 조건표 · 주행거리 계산기 · 비용 비교 · 6단계 · FAQ · 후기 · 하단 고정 바) | `src/pages/CarDetailPage.jsx` |
 | `/wishlist` | 찜한 차량 | `src/pages/WishlistPage.jsx` |
 | `/applications` | 내 신청 (확인 · 취소 · 삭제) + 문의 내역 | `src/pages/ApplicationsPage.jsx` |
+| `/terms` | 이용약관 (목차 · 조항 스크롤 · 뒤로가기/홈 이동) | `src/pages/TermsPage.jsx` · `src/data/legal.js` |
+| `/privacy` | 개인정보처리방침 | `src/pages/PrivacyPage.jsx` · `src/data/legal.js` |
+| `/policy` | 구독 운영정책 (최소 3개월 · 보증금 1개월분 · 보험 직접 가입 · 주행거리 무제한 · 정비/사고/과태료) | `src/pages/PolicyPage.jsx` · `src/data/legal.js` |
 | 그 외 | 404 | `src/pages/NotFoundPage.jsx` |
 
 ## 주요 컴포넌트
@@ -50,9 +53,10 @@ E2E 스크립트는 Chromium 경로를 `CHROMIUM_PATH` 환경변수로 바꿀 �
 - `ProcessSteps` — 신청부터 받기까지 6단계
 - `FaqAccordion` — 접근성 있는 아코디언(`aria-expanded`/`aria-controls`)
 - `BottomBar` — 상세 하단 고정 바(월 구독료 · 배송 시작일 · `이 차로 신청하기`)
-- `ApplyModal` — 간편 구독 신청(이름 · 휴대폰 · 이용 기간 3/6/12/24/36개월 · 희망 배송일 · 배송 지역 · 메모) → 검증 → localStorage 저장 → 접수 완료 화면
-- `ContactModal` — 문의 접수(간단 폼) → localStorage 저장 → 완료 화면
-- `Reviews`, `TrustStrip`, `Header`, `Footer`
+- `ApplyModal` — 간편 구독 신청(이름 · 휴대폰 · 이용 기간 3/6/12/24/36개월 · 희망 배송일 · 배송 지역 · 메모 · 약관/개인정보 동의 체크) → 검증 → localStorage 저장 → 접수 완료 화면
+- `ContactModal` — 문의 접수(간단 폼 + 개인정보 수집·이용 동의) → localStorage 저장 → 완료 화면
+- `LegalLayout` — 약관·개인정보·운영정책 공통 레이아웃(데스크톱 고정 목차 + 모바일 접힘 목차, 스크롤 하이라이트, 조항 딥링크 `#/terms#<조항>`)
+- `Reviews`, `TrustStrip`, `Header`, `Footer`(약관·정책 링크 + 운영 주체 표기)
 
 ## 데이터 (`src/data/cars.js`)
 
